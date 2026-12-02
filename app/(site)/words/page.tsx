@@ -8,9 +8,9 @@ import { WORDS_CAPSULE } from "@/lib/seo/routes";
 
 export const metadata: Metadata = pageMetadata({
   path: "/words",
-  title: "In his words",
+  title: "In my words",
   description:
-    "James Brady's own words, exactly as he said them: on why he builds, teaching, directing AI agents, questions, credit, clients, and owning what goes wrong.",
+    "My verbatim words on why I build, teaching, directing AI agents, adversarial questioning, giving credit, serving clients, and owning mistakes.",
   og: { image: "/og/fulgurite.jpg", imageAlt: "James Brady, in his own words" },
 });
 
@@ -27,14 +27,14 @@ export default function WordsPage() {
   const groups = THEMES.map((t) => ({ ...t, quotes: allQuotes.filter((q) => q.theme === t.id) })).filter((g) => g.quotes.length);
   return (
     <main id="main" tabIndex={-1} className="fg-page">
-      <JsonLd json={serializeGraph(collectionGraph({ path: "/words", name: "In his words", description: WORDS_CAPSULE, items: [] }))} />
+      <JsonLd json={serializeGraph(collectionGraph({ path: "/words", name: "In my words", description: WORDS_CAPSULE, items: [] }))} />
       <header className="fg-page__head">
-        <p className="fg-eyebrow">In his words</p>
-        <h1 className="fg-h1">Exactly as he said it.</h1>
+        <p className="fg-eyebrow">In my words</p>
+        <h1 className="fg-h1">Verbatim notes, untidied.</h1>
         <p className="fg-p">
           {hasPrivateWords
-            ? `Most of these were typed or dictated to the AI agents he works with. The rest he said in public: posts on X, and what he said on podcasts and in videos. They run from ${fmt(first)} to ${fmt(last)}. Spelling and punctuation are his; nothing has been tidied. Where a quote is cut, […] marks the cut.`
-            : `These are his public words, from ${fmt(first)} to ${fmt(last)}: posts on X, and what he said on podcasts and in videos, exactly as he said them.`}
+            ? `Most of these were typed or dictated straight to my AI agents while building. The rest come from X posts, podcasts, and videos between ${fmt(first)} and ${fmt(last)}. Spelling and punctuation are left untouched. Where a quote is shortened, […] marks the cut.`
+            : `Public posts on X, podcast transcripts, and videos from ${fmt(first)} to ${fmt(last)}, preserved verbatim.`}
         </p>
       </header>
       <div className="fg-words">

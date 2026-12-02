@@ -11,22 +11,18 @@ import { collectionGraph, serializeGraph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { WORK_WITH_ME_CAPSULE } from "@/lib/seo/routes";
 
-/** The ways in: every offer, and writing to him. Counted, so the heading cannot go on saying an old number. */
+/** The ways in: every offer, plus writing directly. Computed so the heading can never drift. */
 const WAYS = offers.length + 1;
 
 export const metadata: Metadata = pageMetadata({
   path: "/work-with-me",
-  title: "Work with him",
-  description: `${countWord(WAYS)} ways to work with James Brady: build with Utlyze, get found with New Reward, run background checks with Vuplicity, or write to him.`,
-  og: { image: "/og/default.png", imageAlt: "James Brady — the ways to work with him" },
+  title: "Work with me",
+  description: `${countWord(WAYS)} direct ways to work with James Brady: build AI systems with Utlyze, get found with New Reward, run background checks with Vuplicity, or write directly.`,
+  og: { image: "/og/default.png", imageAlt: "James Brady — ways to work together" },
 });
 
 const PRICE_METHOD = publishedMethod("Utlyze", BUILD_CARD.sources[0]);
 
-/**
- * Each door's own words, keyed by offer. The heading names who does the work; the text says what they do, from the
- * same sources as the offer page. An offer added without a door here still gets one, from its title and summary.
- */
 const DOORS: Record<string, { by: string; heading: string; text: ReactNode; go: string }> = {
   "build-a-system": {
     by: "Utlyze · Consult or Build",
@@ -46,8 +42,8 @@ const DOORS: Record<string, { by: string; heading: string; text: ReactNode; go: 
     heading: "Get found with New Reward",
     text: (
       <p>
-        New Reward scores how your business shows up in Google and the major AI assistants, does the work you approve
-        each month, and shows you what changed.
+        New Reward scores how your business shows up in Google and major AI assistants, executes the work you approve
+        each month, and shows you what moved.
       </p>
     ),
     go: "How it works →",
@@ -57,8 +53,8 @@ const DOORS: Record<string, { by: string; heading: string; text: ReactNode; go: 
     heading: "Background checks with Vuplicity",
     text: (
       <p>
-        Vuplicity runs background checks for your hires, with candidate consent and FCRA workflows built in. Its
-        package prices are on its own site.
+        Vuplicity runs background checks for your hires, with candidate consent and FCRA workflows built in. Package
+        pricing is published on Vuplicity’s own site.
       </p>
     ),
     go: "How a check runs →",
@@ -72,7 +68,7 @@ export default function WorkWithMePage() {
         json={serializeGraph(
           collectionGraph({
             path: "/work-with-me",
-            name: "Work with him",
+            name: "Work with me",
             description: WORK_WITH_ME_CAPSULE,
             items: offers.map((o) => ({ path: `/work-with-me/${o.slug}`, name: o.title })),
           }),
@@ -80,9 +76,8 @@ export default function WorkWithMePage() {
       />
 
       <header className="fg-page__head">
-        <p className="fg-eyebrow">Work with him</p>
-        <h1 className="fg-h1">{countWord(WAYS)} ways in.</h1>
-        {/* The capsule, as real prose at reading size, so an engine quoting this page alone gets the whole answer. */}
+        <p className="fg-eyebrow">Work with me</p>
+        <h1 className="fg-h1">{countWord(WAYS)} ways to work together.</h1>
         <p className="fg-p">
           <WithFigs
             text={WORK_WITH_ME_CAPSULE}
@@ -94,8 +89,6 @@ export default function WorkWithMePage() {
         </p>
       </header>
 
-      {/* Each door is one link: the heading's link covers the card (app/fg-b.css). A price inside a door is a <Fig>,
-          which takes focus to show its method, so the card cannot itself be an <a>. */}
       <div className="fgb-doors">
         {offers.map((o) => {
           const d = DOORS[o.slug];
@@ -118,10 +111,10 @@ export default function WorkWithMePage() {
           <p className="fgb-door__by">Direct</p>
           <h2>
             <Link className="fgb-door__link" href="/contact">
-              Write to him
+              Write to me directly
             </Link>
           </h2>
-          <p>Not sure which of these fits, or want to build this way yourself? Say so. He reads it.</p>
+          <p>Not sure which path fits, or want to build this way inside your own operation? Tell me what needs to change.</p>
           <span className="fg-door__go" aria-hidden="true">
             Contact →
           </span>
@@ -129,16 +122,40 @@ export default function WorkWithMePage() {
       </div>
 
       <div className="fgb-rows">
+        <Row id="boundaries" title="Strong fit, and clear boundaries">
+          <div className="fgb-fit">
+            <div className="fgb-fit__col fgb-fit__col--yes">
+              <h3>What makes a strong fit</h3>
+              <ul>
+                <li>A concrete operating bottleneck costing real revenue, time, or reliability today.</li>
+                <li>Direct access to the decision-makers, process, and data the system needs to serve.</li>
+                <li>Agreement up front on how we will measure success before choosing tools.</li>
+                <li>Desire to own and understand the finished system once it goes live.</li>
+              </ul>
+            </div>
+            <div className="fgb-fit__col">
+              <h3>What I do not take on</h3>
+              <ul>
+                <li>AI demos built for slide decks with no path into daily operations.</li>
+                <li>Vague headcount-replacement pitches disconnected from real workflow truth.</li>
+                <li>Black-box builds nobody on your team is allowed to inspect or verify.</li>
+                <li>Open-ended retainers without clear ownership, milestones, or measurable outcomes.</li>
+              </ul>
+            </div>
+          </div>
+        </Row>
+
         <Row id="which" title="Which one is which">
           <div className="fgb-prose">
             <p>
-              If customers can&rsquo;t find you, start with New Reward. If your team repeats work that a system could
-              carry, start with Utlyze: a Consult block if you want the plan first, Build if you want it built. If you
-              are about to hire someone, Vuplicity runs the checks.
+              If customers cannot find your business in Google or AI answers, start with New Reward. If your team repeats
+              work that an inspected AI system should carry, start with Utlyze: a Consult block if you want the concrete
+              plan first, or Build if you want it built and deployed with your team. If you are hiring, Vuplicity runs
+              the screening checks.
             </p>
             <p>
-              If it is more than one of these, say so in one note. Every enquiry on this site goes through the same
-              form, and it says which kind it is.
+              If your problem spans more than one of these, say so in a single note. Every enquiry routes cleanly through
+              the same contact form.
             </p>
           </div>
         </Row>

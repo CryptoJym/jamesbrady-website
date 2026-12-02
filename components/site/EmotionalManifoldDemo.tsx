@@ -1,191 +1,189 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useId, useRef, useState } from "react";
 
-import { cliffordParamsFromHuman } from "@/lib/attractorMapping";
+import type { Manifold3D } from "@/components/specimen/Manifold3D";
+import { cliffordParamsFromHuman, deJongParamsFromAI } from "@/lib/attractorMapping";
+import type { ManifoldState } from "@/lib/types";
 
 const AXES = [
-  { key: "energy", label: "Energy", min: 0, max: 100 },
-  { key: "valence", label: "Valence", min: -100, max: 100 },
-  { key: "complexity", label: "Complexity", min: 0, max: 100 },
-  { key: "novelty", label: "Novelty", min: 0, max: 100 },
-  { key: "introspection", label: "Introspection", min: 0, max: 100 },
-  { key: "focus", label: "Focus", min: 0, max: 100 },
+  { key: "energy", label: "Energy", min: 0 },
+  { key: "valence", label: "Valence", min: -100 },
+  { key: "complexity", label: "Complexity", min: 0 },
+  { key: "novelty", label: "Novelty", min: 0 },
+  { key: "introspection", label: "Introspection", min: 0 },
+  { key: "focus", label: "Focus", min: 0 },
 ] as const;
-
 type AxisKey = (typeof AXES)[number]["key"];
 type Axes = Record<AxisKey, number>;
 
-// The first frame a visitor sees. At complexity 40 the map settles onto two points and the frame looks empty;
-// anywhere from 0 to 30 it draws the full field.
-const DEFAULT_AXES: Axes = {
-  energy: 55,
-  valence: 10,
-  complexity: 20,
-  novelty: 35,
-  introspection: 45,
-  focus: 60,
-};
+const PRESETS = {
+  Focused:   { energy: 55, valence: 10, complexity: 20, novelty: 35, introspection: 45, focus: 60 },
+  Complex:   { energy: 68, valence: -24, complexity: 98, novelty: 63, introspection: 84, focus: 44 },
+  Turbulent: { energy: 96, valence: -82, complexity: 76, novelty: 96, introspection: 16, focus: 12 },
+  Still:     { energy: 12, valence: 58, complexity: 8, novelty: 10, introspection: 72, focus: 86 },
+} satisfies Record<string, Axes>;
+type Preset = keyof typeof PRESETS;
+const PRESET_NAMES = Object.keys(PRESETS) as Preset[];
+const INITIAL = PRESETS.Focused;
 
-const VIEWBOX_WIDTH = 1000;
-const VIEWBOX_HEIGHT = 600;
-const STILL_STEPS = 4000;
-
-function paramsFor(axes: Axes) {
-  return cliffordParamsFromHuman({
-    energy: axes.energy / 100,
-    valence: axes.valence / 100,
-    complexity: axes.complexity / 100,
-    novelty: axes.novelty / 100,
-    introspection: axes.introspection / 100,
-    focus: axes.focus / 100,
-    dim1: axes.introspection / 100,
-    dim2: axes.focus / 100,
-  });
+function stateFor(axes: Axes): ManifoldState {
+  return {
+    energy: axes.energy / 100, valence: axes.valence / 100,
+    complexity: axes.complexity / 100, novelty: axes.novelty / 100,
+    introspection: axes.introspection / 100, focus: axes.focus / 100,
+    dim1: axes.introspection / 100, dim2: axes.focus / 100,
+  };
 }
 
-/** A real first frame for reduced-motion and no-JS visitors. */
-function stillPath(axes: Axes) {
-  const params = paramsFor(axes);
-  const scale = Math.min(VIEWBOX_WIDTH, VIEWBOX_HEIGHT) * 0.22;
-  const points: string[] = [];
-  let x = 0.1;
-  let y = 0.1;
-
-  for (let i = 0; i < STILL_STEPS; i++) {
-    const nx = Math.sin(params.a * y) + params.c * Math.cos(params.a * x);
-    const ny = Math.sin(params.b * x) + params.d * Math.cos(params.b * y);
-    // Rounded every step. The map is chaotic, so a last-bit difference between the server's Math.sin and the
-    // browser's would otherwise grow into a different drawing, and the still would fail to hydrate.
-    x = Math.round(nx * 1e6) / 1e6;
-    y = Math.round(ny * 1e6) / 1e6;
-    if (i < 40) continue;
-    const px = VIEWBOX_WIDTH * 0.5 + x * scale;
-    const py = VIEWBOX_HEIGHT * 0.5 + y * scale;
-    points.push(`M${px.toFixed(2)} ${py.toFixed(2)}h0.01`);
+// An ink study of the two planar maps for visitors using the static view.
+// Round each return before feeding it back so the server and client agree.
+const rounded = (v: number) => Math.round(v * 1e6) / 1e6;
+const Still = memo(function Still({ axes }: { axes: Axes }) {
+  const state = stateFor(axes);
+  const h = cliffordParamsFromHuman(state), j = deJongParamsFromAI(state);
+  const path: string[] = [];
+  for (let strand = 0; strand < 32; strand++) {
+    const angle = 2 * Math.PI * strand / 32;
+    let x = rounded(1.6 * Math.cos(angle)), y = rounded(1.6 * Math.sin(angle));
+    for (let k = 0; k < 96; k++) {
+      const nx = strand % 2 ? Math.sin(h.a * y) + h.c * Math.cos(h.a * x) : Math.sin(j.a * y) - Math.cos(j.b * x);
+      const ny = strand % 2 ? Math.sin(h.b * x) + h.d * Math.cos(h.b * y) : Math.sin(j.c * x) - Math.cos(j.d * y);
+      x = rounded(nx);
+      y = rounded(ny);
+      if (k >= 6) path.push(`M${(500 + x * 118).toFixed(2)} ${(300 - y * 118).toFixed(2)}h0.01`);
+    }
   }
-
-  return points.join("");
-}
-
-function plot(
-  ctx: CanvasRenderingContext2D,
-  w: number,
-  h: number,
-  axes: Axes,
-  reduced: boolean,
-) {
-  const params = paramsFor(axes);
-  ctx.clearRect(0, 0, w, h);
-  // The ink is the demo's own custom property (app/fg-a.css), so it follows the page's palette.
-  const ink = getComputedStyle(ctx.canvas).getPropertyValue("--fga-lens-ink").trim();
-  if (!ink) return;
-  ctx.fillStyle = ink;
-  ctx.globalAlpha = 0.08;
-  let x = 0.1;
-  let y = 0.1;
-  const steps = reduced ? 4000 : 18000;
-  const scale = Math.min(w, h) * 0.22;
-  for (let i = 0; i < steps; i++) {
-    const nx = Math.sin(params.a * y) + params.c * Math.cos(params.a * x);
-    const ny = Math.sin(params.b * x) + params.d * Math.cos(params.b * y);
-    x = nx;
-    y = ny;
-    if (i < 40) continue;
-    const px = w * 0.5 + x * scale;
-    const py = h * 0.5 + y * scale;
-    ctx.fillRect(px, py, 1, 1);
-  }
-  ctx.globalAlpha = 1;
-}
+  return (
+    <svg className="fga-lens__still" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"
+      role="img" aria-label="Ink study of the Clifford and De Jong orbits">
+      <path d={path.join("")} />
+    </svg>
+  );
+});
 
 export function EmotionalManifoldDemo() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [axes, setAxes] = useState<Axes>(DEFAULT_AXES);
-  const [canvasReady, setCanvasReady] = useState(false);
-  const fallbackPath = useMemo(() => stillPath(axes), [axes]);
+  const group = useId();
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const engine = useRef<Manifold3D | null>(null);
+  const target = useRef<Axes>(INITIAL);
+  const orbit = useRef(true);
+  const [axes, setAxes] = useState<Axes>(INITIAL);
+  const [preset, setPreset] = useState<Preset | null>("Focused");
+  const [ready, setReady] = useState(false);
+  const [auto, setAuto] = useState(true);
+  const [interactive, setInteractive] = useState(false);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // Measure the frame, not the canvas: the canvas stays hidden until its first drawing, and a hidden box has no
-    // size, so measuring the canvas meant it never drew at all.
-    const frame = canvas.parentElement ?? canvas;
-    const draw = () => {
-      const rect = { width: frame.clientWidth, height: frame.clientHeight };
-      if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(rect.width * dpr);
-      canvas.height = Math.floor(rect.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      plot(ctx, rect.width, rect.height, axes, motionQuery.matches);
-      setCanvasReady(true);
-    };
-    draw();
-
-    const observer =
-      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(draw);
-    observer?.observe(frame);
-    motionQuery.addEventListener("change", draw);
+    const node = canvas.current;
+    if (!node) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let generation = 0;
+    async function syncMotion() {
+      const current = ++generation;
+      engine.current?.dispose();
+      engine.current = null;
+      setReady(false);
+      setAxes(target.current);
+      if (motion.matches || !node) return;
+      try {
+        const { createManifold3D } = await import("@/components/specimen/Manifold3D");
+        if (current !== generation || motion.matches) return;
+        engine.current = createManifold3D(node, stateFor(target.current), (shown) => {
+          setReady(shown);
+          if (!shown) setAxes(target.current);
+        });
+        engine.current.setAutoOrbit(orbit.current);
+      } catch {
+        // The static study and all six axes work without a graphics context.
+        if (current === generation) setReady(false);
+      }
+    }
+    setInteractive(true);
+    void syncMotion();
+    motion.addEventListener("change", syncMotion);
     return () => {
-      observer?.disconnect();
-      motionQuery.removeEventListener("change", draw);
+      generation++;
+      motion.removeEventListener("change", syncMotion);
+      engine.current?.dispose();
+      engine.current = null;
     };
-  }, [axes]);
+  }, []);
 
+  function changeAxis(key: AxisKey, value: number) {
+    const next = { ...axes, [key]: value };
+    target.current = next;
+    setAxes(next);
+    setPreset(PRESET_NAMES.find((name) => AXES.every(({ key: k }) => PRESETS[name][k] === next[k])) ?? null);
+    engine.current?.setState(stateFor(next));
+  }
+
+  function choose(name: Preset) {
+    const next = PRESETS[name];
+    const start = axes;
+    target.current = next;
+    setPreset(name);
+    if (ready && engine.current) {
+      engine.current.setState(stateFor(next), (t) => {
+        if (t === 1) { setAxes(next); return; }
+        const step = { ...start };
+        for (const { key } of AXES) step[key] = Math.round(start[key] + (next[key] - start[key]) * t);
+        setAxes(step);
+      });
+    } else {
+      setAxes(next);
+      engine.current?.setState(stateFor(next));
+    }
+  }
+
+  function toggleOrbit() {
+    orbit.current = !orbit.current;
+    setAuto(orbit.current);
+    engine.current?.setAutoOrbit(orbit.current);
+  }
+
+  const params = cliffordParamsFromHuman(stateFor(axes));
   return (
-    <div
-      className={`fga-lens${canvasReady ? " fga-lens--ready" : ""}`}
-      id="emotional-manifold"
-      role="group"
-      aria-labelledby="lens-title"
-      aria-describedby="lens-note"
-    >
-      <p className="fga-lens__flag">Paused · a lens, not a measurement</p>
-      <h2 className="fga-lens__title" id="lens-title">
-        The emotional manifold
-      </h2>
-      <div className="fga-lens__visual" aria-hidden="true">
-        <svg
-          className="fga-lens__still"
-          viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
-          preserveAspectRatio="none"
-        >
-          <path d={fallbackPath} />
-        </svg>
-        <canvas ref={canvasRef} className="fga-lens__c" />
+    <div className={`fga-lens${ready ? " fga-lens--ready" : ""}`} id="emotional-manifold"
+      role="group" aria-labelledby="lens-title" aria-describedby="lens-note">
+      <p className="fga-lens__flag">Field study · six axes</p>
+      <h2 className="fga-lens__title" id="lens-title">The emotional manifold</h2>
+      <div className="fga-lens__presets" role="radiogroup" aria-label="Attractor basin">
+        {PRESET_NAMES.map((name) => (
+          <label key={name} className="fga-lens__preset" data-active={preset === name || undefined}>
+            <input type="radio" name={group} value={name} checked={preset === name}
+              disabled={!interactive} onChange={() => choose(name)} />
+            <span>{name}</span>
+          </label>
+        ))}
+      </div>
+      <div className="fga-lens__visual">
+        <Still axes={ready ? INITIAL : axes} />
+        <canvas ref={canvas} className="fga-lens__c" style={{ touchAction: "pan-y pinch-zoom" }}
+          tabIndex={ready ? 0 : -1} role="img" aria-label="3D attractor. Drag or use the arrow keys to orbit." />
+        <div className="fga-lens__hud" style={{ position: "absolute" }}>
+          <button className="fga-lens__hud-btn" type="button" disabled={!ready}
+            onClick={() => engine.current?.resetView()}>Reset view</button>
+          <button className="fga-lens__hud-btn" type="button" disabled={!ready}
+            aria-pressed={ready && auto} onClick={toggleOrbit}>Auto-orbit</button>
+          <span className="fga-lens__params" aria-label="Clifford parameters"
+            title="Clifford parameters" style={{ fontVariantNumeric: "tabular-nums" }}>
+            a {params.a.toFixed(2)} · b {params.b.toFixed(2)} · c {params.c.toFixed(2)} · d {params.d.toFixed(2)}
+          </span>
+        </div>
       </div>
       <div className="fga-lens__axes">
-        {AXES.map((axis) => (
-          <label key={axis.key} className="fga-lens__axis">
-            <span id={`lens-${axis.key}-label`}>
-              {axis.label}
-              <b>{axes[axis.key]}</b>
-            </span>
-            <input
-              type="range"
-              min={axis.min}
-              max={axis.max}
-              value={axes[axis.key]}
-              aria-label={axis.label}
-              aria-labelledby={`lens-${axis.key}-label`}
-              onChange={(e) =>
-                setAxes((cur) => ({
-                  ...cur,
-                  [axis.key]: Number(e.target.value),
-                }))
-              }
-            />
+        {AXES.map(({ key, label, min }) => (
+          <label key={key} className="fga-lens__axis">
+            <span>{label}<b aria-hidden="true">{axes[key]}</b></span>
+            <input type="range" min={min} max={100} value={axes[key]} aria-label={label}
+              disabled={!interactive} onChange={(e) => changeAxis(key, e.currentTarget.valueAsNumber)} />
           </label>
         ))}
       </div>
       <p className="fga-lens__note" id="lens-note">
-        Six axes arrived at in conversation with a language model, not derived
-        from a study. Drag them. The field is Clifford ink from those numbers.
-        It does not validate a feeling.
+        I chose these six axes in conversation with a language model. Move one to see where the folds gather
+        or pull apart. I use the shape to explore a feeling. It has no clinical scale.
       </p>
     </div>
   );

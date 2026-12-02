@@ -13,48 +13,23 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "Contact",
   description:
-    "What makes a project a strong fit, and a direct line to James Brady through the existing lead gateway.",
+    "What makes a project a strong fit, and a direct line to James Brady through the Utlyze lead gateway.",
   og: { image: "/og/default.png", imageAlt: "James Brady — contact" },
 });
 
-/**
- * The questions this page answers, once. They render on the page AND as the FAQPage node in the graph, because
- * FAQPage belongs only where the route shows its questions and answers (geo-seo-spec §2.3).
- */
 const FAQ = [
   {
     question: "What makes someone a strong fit to reach out?",
     answer:
-      "A real operating problem rather than an AI demo looking for a home; access to the people, process or data the system has to serve; and a willingness to define what success means before choosing the tools.",
+      "A real operating problem rather than an AI demo looking for a home; access to the people, process, or data the system has to serve; and a willingness to define what success means before choosing the tools.",
   },
   {
     question: "What happens after I send this?",
     answer:
-      "The form posts to the existing lead gateway. If the gateway is unavailable the page says so on screen and gives you the email address instead. It never reports success it has not earned.",
+      "The form posts to the Utlyze lead gateway. If the gateway is unavailable the page says so on screen and gives you my direct email address instead. It never reports success it has not earned.",
   },
 ];
 
-/**
- * PRESELECTING THE ENQUIRY TYPE.
- *
- * The offer pages link here with `?inquiry=<type>`, and the form arrives with
- * that type already chosen. Reading it on the SERVER, rather than with
- * useSearchParams in the form component, is a deliberate call: the client hook
- * forces a statically-rendered page to fall back to a Suspense boundary, which
- * would take the whole enquiry form out of the server response. A contact form
- * that only exists after hydration is a contact form that does not exist for a
- * visitor with JavaScript off. The cost is that /contact renders per request
- * instead of at build.
- *
- * Because it renders per request, this page lives in a running server, and the
- * server loads the content collections (lib/content) whatever route is asked
- * for, so their /now staleness gate runs here too. The gate throws in a build
- * and only warns in a running server (isLiveRequest in lib/content/validate.ts);
- * on 2026-09-27 the throw took this page down once /now passed 42 days. Keep
- * that split: a stale /now must fail the build, never this page.
- *
- * An unknown or absent value selects nothing, exactly as before.
- */
 export default async function ContactPage({
   searchParams,
 }: {
@@ -69,11 +44,12 @@ export default async function ContactPage({
       <JsonLd json={serializeGraph(contactGraph(FAQ))} />
 
       <header className="fg-page__head">
-        <p className="fg-eyebrow">Write to him</p>
-        <h1 className="fg-h1">Tell him what needs to change.</h1>
+        <p className="fg-eyebrow">Write to me</p>
+        <h1 className="fg-h1">Tell me what needs to change.</h1>
         <p className="fg-p">
-          A note sent from this page reaches James Brady through the same lead gateway Utlyze uses. Say what needs to
-          change, what makes it hard, and what a useful outcome looks like. The system comes after that, not before.
+          A note sent from this page reaches me directly through the Utlyze lead gateway. Tell me what bottleneck you
+          are trying to fix, what makes it hard right now, and what a real result looks like. The system comes after
+          that, never before.
         </p>
       </header>
 

@@ -181,20 +181,25 @@ const report = (name, ok, detail) => {
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` — ${detail}` : ""}`);
 };
 
-const browser = await chromium.launch();
+const GPU_ARGS = process.platform === "darwin" ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] : [];
+const browser = await chromium.launch({ args: GPU_ARGS });
 
 /**
- * The rendered sculpture is up: its first-paint plate is decoded, and on a wide screen (the descent) its sharp copy has
- * replaced it. A phone keeps the first paint; nothing there magnifies it.
+ * The sculpture is up: in normal motion the live WebGL2 3D Fulgurite has rendered its first frame
+ * (data-sculpture-state="live-3d" with a non-empty canvas); under reduced motion the static Blender
+ * plate is decoded and shown (data-sculpture-state="poster").
  */
 const sculptureReady = (p) =>
   p.waitForFunction(
     () => {
       const host = document.querySelector(".fg-stage [data-sculpture]");
-      const img = host?.querySelector('img[data-layer="plate"]');
-      if (!img || !img.complete || !img.naturalWidth) return false;
-      const wide = matchMedia("(min-width: 901px)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      return !wide || host.getAttribute("data-sculpture-state") === "plate";
+      if (!host) return false;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const img = host.querySelector('img[data-layer="plate"]');
+        return Boolean(img && img.complete && img.naturalWidth > 0 && host.getAttribute("data-sculpture-state") === "poster");
+      }
+      const canvas = host.querySelector('canvas[data-layer="fulgurite-3d"]');
+      return Boolean(canvas && canvas.width > 0 && canvas.height > 0 && host.getAttribute("data-sculpture-state") === "live-3d");
     },
     { timeout: 30_000 },
   );
@@ -291,16 +296,17 @@ const frameA = await page.screenshot({ clip: clip1440 });
 await scrollInto(page, '[data-era="2025-10-2026-03"]', 0.5);
 const travelled = await page.evaluate(() => ({
   view: document.querySelector(".fg-stage")?.getAttribute("data-view") ?? null,
-  transform: getComputedStyle(document.querySelector(".fg-sculpt__cam")).transform,
+  state: document.querySelector(".fg-stage [data-sculpture]")?.getAttribute("data-sculpture-state") ?? null,
+  depth: document.querySelector(".fg-hud-depth")?.textContent?.trim() ?? "",
 }));
 const frameB = await page.screenshot({ clip: clip1440 });
 await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
 await page.waitForTimeout(400);
 const motion = await pixelDiff(page, frameA, frameB);
 report(
-  "The sculpture travels down the glass with the reader (stage pixels, the whole object vs an era of the descent)",
-  motion.changed > 1000 && travelled.view === "descent",
-  `${motion.changed} of ${motion.total} px changed (${((motion.changed / motion.total) * 100).toFixed(2)}%) · stage ${travelled.view} · ${travelled.transform}`,
+  "The live 3D sculpture travels down the glass with the reader (stage pixels, the whole object vs an era of the descent)",
+  motion.changed > 1000 && travelled.view === "descent" && travelled.state === "live-3d",
+  `${motion.changed} of ${motion.total} px changed (${((motion.changed / motion.total) * 100).toFixed(2)}%) · stage ${travelled.view} · ${travelled.state} · ${travelled.depth}`,
 );
 
 // Figures, read off the rendered page — and the same values read from the
@@ -312,19 +318,19 @@ const shownFigures = await page.evaluate(() => ({
     n: c.querySelector(".fg-tip__n")?.innerText.trim() ?? "",
   })),
 }));
-const tipValue = (label) => shownFigures.tip.find((t) => t.k.startsWith(label))?.n;
 const plimsollReleases = [...(SNAPSHOT.releases["CryptoJym/plimsoll"] ?? [])].sort((a, b) => a.date.localeCompare(b.date));
 const liveToday = String(BUILT.countStatus("live"));
 const water = BUILT.builtById("water-filtration-texting").outcomes[0].figure.n;
 const expectedFigures = [
   ["merged in public, all time (the key)", shownFigures.fig["merged-all"], SNAPSHOT.totals.mergedPublicAll.toLocaleString("en-US")],
   ["water filtration, past customers back (proof)", shownFigures.fig["water-back"], water.toLocaleString("en-US")],
-  ["trade businesses set up (proof)", shownFigures.fig["setups"], String(BUILT.builtById("utlyze-ai-setups-for-businesses").outcomes.length)],
+  ["operating businesses set up (proof)", shownFigures.fig["setups"], String(BUILT.builtById("utlyze-ai-setups-for-businesses").outcomes.length)],
   ["outcomes, one bead each (the key)", shownFigures.fig["outcomes"], String(BUILT.outcomes.length)],
   ["live today (the key)", shownFigures.fig["live-key"], liveToday],
-  ["merged in the last thirty days", tipValue("in the last thirty"), SNAPSHOT.totals.mergedPublic30d.toLocaleString("en-US")],
-  ["live today (the tip)", tipValue("pieces of work live today"), liveToday],
-  ["latest Plimsoll release", tipValue("latest Plimsoll release"), plimsollReleases.at(-1)?.tag],
+  ["merged in public (the tip)", shownFigures.fig["tip-merges"], SNAPSHOT.totals.mergedPublicAll.toLocaleString("en-US")],
+  ["live today (the tip)", shownFigures.fig["tip-live"], liveToday],
+  ["verified outcomes (the tip)", shownFigures.fig["tip-outcomes"], String(BUILT.outcomes.length)],
+  ["latest Plimsoll release", shownFigures.fig["tip-plimsoll"], plimsollReleases.at(-1)?.tag],
 ];
 const figureMismatches = expectedFigures.filter(([, shown, source]) => !source || shown !== source);
 report(
@@ -357,22 +363,24 @@ report(
 const hero = await page.evaluate(() => ({
   h1: document.querySelector("h1")?.textContent?.trim(),
   firstHeading: document.querySelector("h1,h2,h3")?.tagName,
-  quote: document.querySelector(".fg-surface #hero q")?.textContent?.replace(/\s+/g, " ").trim(),
-  attribution: document.querySelector(".fg-surface .fg-attrib")?.textContent?.trim() ?? "",
+  meta: document.querySelector(".fg-surface .fg-hero-meta")?.textContent?.trim() ?? "",
+  quote: document.querySelector(".fg-pivot-quote q")?.textContent?.replace(/\s+/g, " ").trim(),
+  attribution: document.querySelector(".fg-pivot-quote .fg-attrib")?.textContent?.trim() ?? "",
   cta: [...document.querySelectorAll(".fg-surface .fg-cta-row a")].map((a) => a.getAttribute("href")),
   descent: Boolean(document.getElementById("descent")),
   stageLabel: document.querySelector(".fg-stage")?.getAttribute("aria-label") ?? "",
 }));
 report(
-  "Home says who and where: the h1, his hero quote verbatim, the CTA row, the stage described",
-  hero.h1 === "James Brady · Lehi, Utah" &&
+  "Home leads in first person: the h1, identity meta, verbatim hero quote, CTA row, stage described",
+  hero.h1 === "I build AI systems that produce real revenue and show their work." &&
     hero.firstHeading === "H1" &&
+    hero.meta.includes("James Brady · Lehi, Utah") &&
     hero.quote === heroQuote.text.replace(/\s+/g, " ").trim() &&
     hero.attribution.includes(heroQuote.context) &&
-    hero.cta.join(" ") === "#descent /work-with-me" &&
+    hero.cta.join(" ") === "/work-with-me #descent" &&
     hero.descent &&
     hero.stageLabel.length > 0,
-  `h1 "${hero.h1}" · quote "${hero.quote}" · ${hero.attribution} · CTA ${hero.cta.join(", ")} · stage "${hero.stageLabel}"`,
+  `h1 "${hero.h1}" · meta "${hero.meta}" · quote "${hero.quote}" · CTA ${hero.cta.join(", ")}`,
 );
 
 // Counts never animate.
@@ -712,10 +720,20 @@ report(
   hiddenNav.length > 0 && hiddenNav.every((h) => menuLinks.includes(h)) && !menuAfter,
   `hidden in the header: ${hiddenNav.join(", ")} · in the open Menu (44 px or taller): ${menuLinks.join(", ")} · closed after following one: ${!menuAfter}`,
 );
+const safeFullShot = async (p, path) => {
+  const { h, dpr } = await p.evaluate(() => ({ h: document.documentElement.scrollHeight, dpr: window.devicePixelRatio || 1 }));
+  try {
+    if (h * dpr <= 15_800) await p.screenshot({ path, fullPage: true });
+    else await p.screenshot({ path });
+  } catch {
+    await p.screenshot({ path });
+  }
+};
+
 await mpage.goto(`${BASE}/`, { waitUntil: "networkidle" });
 await sculptureReady(mpage);
 await mpage.screenshot({ path: join(OUT, "home-375-hero.png") });
-await mpage.screenshot({ path: join(OUT, "home-375-full.png"), fullPage: true });
+await safeFullShot(mpage, join(OUT, "home-375-full.png"));
 
 // The wave-3 surfaces at 375, and the overflow assertion on each of them. A
 // door grid and an offer grid are exactly the shapes that break a phone, so
@@ -737,7 +755,7 @@ for (const [path, file] of NARROW_ROUTES) {
   if (over > 0) narrowOverflow.push(`${path}: ${over}px`);
   const { headBottom, h1Top } = await headerVsH1(mpage);
   if (headBottom === null || h1Top === null || h1Top < headBottom) narrowUnderHeader.push(`${path}: h1 at ${h1Top}, header to ${headBottom}`);
-  await mpage.screenshot({ path: join(OUT, file), fullPage: true });
+  await safeFullShot(mpage, join(OUT, file));
 }
 report(
   "No horizontal overflow at 375 on the wave-3 routes and /words",
@@ -763,10 +781,7 @@ for (const route of ARCHIVE_ROUTES) {
   await mpage.waitForTimeout(300);
   const over = await overflowOf(mpage);
   if (over > 0) archiveNarrow.push(`${route}: ${over}px`);
-  await mpage.screenshot({
-    path: join(OUT, `${route.slice(1)}-375.png`),
-    fullPage: true,
-  });
+  await safeFullShot(mpage, join(OUT, `${route.slice(1)}-375.png`));
 }
 report(
   `No horizontal overflow at 375 on the dated archives (${ARCHIVE_ROUTES.length} routes)`,
@@ -869,9 +884,11 @@ const njPlate = await njPage.evaluate(() => {
   return { loaded: Boolean(img?.complete && img.naturalWidth > 0), width: Math.round(img?.getBoundingClientRect().width ?? 0) };
 });
 report(
-  "No JS: the home page's words and its sculpture are in the server response (h1, hero quote, CTA, the stage described, the plate shown)",
-  njHtml.includes("James Brady · Lehi, Utah") &&
+  "No JS: the home page's words and its sculpture are in the server response (h1, identity, hero quote, CTA, the stage described, the plate shown)",
+  njHtml.includes("I build AI systems that produce real revenue and show their work.") &&
+    njHtml.includes("James Brady · Lehi, Utah") &&
     (njHtml.includes(heroQuote.text) || njHtml.includes(quoteHtml)) &&
+    njHtml.includes('href="/work-with-me"') &&
     njHtml.includes('href="#descent"') &&
     /<aside class="fg-stage" aria-label="[^"]+"/.test(njHtml) &&
     /<img[^>]+data-layer="plate"[^>]+src="\/specimen\/plate-\d+\.webp"/.test(njHtml) &&

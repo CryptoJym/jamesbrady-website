@@ -32,13 +32,13 @@ const CONTENT_FLOOR = maxModified([...work, ...theories, ...learn, ...lab, ...of
 
 /** The work index capsule, shared by the route table and the page that renders it. */
 export const WORK_CAPSULE =
-  "The work index lists what James Brady has built, won and made work: work for clients named by industry, his companies, his teaching, the tools he gave away and his agent fleet, each with its dates and its status. Below it, his public record on GitHub is a specimen tray, one catalogue label for each repository with a story of its own, grouped by the thread it grew on.";
+  "The work index lists what James Brady has built, shipped, and put into live production: client systems named by industry, Utlyze and New Reward company builds, university teaching, open-source tools, and the multi-agent fleet, each with its dates and verified status alongside the public GitHub record.";
 
 /**
  * The hub capsule, shared by the route table and the page that renders it. The two prices are Utlyze's published
  * ones, read from the same card the Build page carries, so they cannot drift from it.
  */
-export const WORK_WITH_ME_CAPSULE = `The ways to work with James Brady: building AI systems with Utlyze, on Consult at ${CONSULT.price} or Build at ${BUILD.price}; getting a business found in Google and in AI answers with New Reward; background checks on new hires, run by Vuplicity; or writing to him directly. Each offer page says who delivers the work, what it covers, and where its facts and prices were read.`;
+export const WORK_WITH_ME_CAPSULE = `Working with James Brady spans four direct paths: building custom AI systems with Utlyze on Consult at ${CONSULT.price} or Build at ${BUILD.price}; improving Google and AI-answer visibility with New Reward; running candidate background checks with Vuplicity; or writing directly about a specific operating problem. Each offer page names who delivers the work and cites every published price.`;
 
 function gitOr(paths: string[], fallback: string): string {
   return gitLastModified(paths) ?? fallback;
@@ -46,7 +46,7 @@ function gitOr(paths: string[], fallback: string): string {
 
 /** The /words capsule, shared by the route table and the page's JSON-LD. */
 export const WORDS_CAPSULE =
-  "In his words collects James Brady's own sentences, exactly as he said them, on why he builds, teaching, directing AI agents, questioning, credit, clients and owning what goes wrong, each with its date and where it was said.";
+  "In my words collects James Brady's verbatim statements on why he builds, teaching, directing AI agents, adversarial questioning, giving credit, serving clients, and owning mistakes, each paired with its date and original context.";
 
 export function buildRoutes(): RouteRecord[] {
   const rows: RouteRecord[] = [];
@@ -59,7 +59,7 @@ export function buildRoutes(): RouteRecord[] {
     ),
     title: "James Brady — builds AI systems that show their work",
     capsule:
-      "James Brady builds AI systems with a small team and a fleet of AI agents: work for businesses named by industry, open tools and teaching, through Utlyze and New Reward. The site shows what he built and what went wrong, and every figure on it is computed or sourced, with its method.",
+      "James Brady builds production AI systems with a small team and a fleet of AI agents: client revenue systems named by industry, open-source tools, and university teaching through Utlyze and New Reward. Every figure on this site is computed or sourced from the record, with its method attached.",
     collection: "site",
   });
 
@@ -80,13 +80,10 @@ export function buildRoutes(): RouteRecord[] {
     });
   }
 
-  // The services path. Two revenue personas arrived at this site, found proof
-  // of competence and no way to buy any of it, and left. These are the routes
-  // that answer "what can I hire, and from whom".
   rows.push({
     path: "/work-with-me",
     lastModified: maxModified(offers),
-    title: "Work with him",
+    title: "Work with me",
     capsule: WORK_WITH_ME_CAPSULE,
     collection: "offers",
   });
@@ -123,7 +120,7 @@ export function buildRoutes(): RouteRecord[] {
     lastModified: maxModified(lab),
     title: "Lab",
     capsule:
-      "The lab holds interactive artifacts, each one shipping with a written explanation page; an artifact without one is excluded from search engines by the loader.",
+      "The lab holds interactive 3D artifacts, each shipping with a written explanation page; an artifact without one is excluded from search engines by the loader.",
     collection: "lab",
   });
 
@@ -141,14 +138,14 @@ export function buildRoutes(): RouteRecord[] {
     lastModified: gitOr(["app/(site)/about/page.tsx"], CONTENT_FLOOR),
     title: "About",
     capsule:
-      "James Brady operates two entities: Utlyze, the studio, and New Reward, the agency. The about page also answers how one person checks work before it ships.",
+      "James Brady co-founded Utlyze, an AI systems studio, and New Reward, an AI-visibility agency, in Lehi, Utah. The about page explains who builds what, how every release gets verified before shipping, and how this site was made.",
     collection: "site",
   });
 
   rows.push({
     path: "/words",
     lastModified: gitOr(["app/(site)/words/page.tsx", "content/words/public.ts"], CONTENT_FLOOR),
-    title: "In his words",
+    title: "In my words",
     capsule: WORDS_CAPSULE,
     collection: "site",
   });
@@ -158,7 +155,7 @@ export function buildRoutes(): RouteRecord[] {
     lastModified: gitOr(["app/(site)/contact/page.tsx", "lib/contact.ts"], CONTENT_FLOOR),
     title: "Contact",
     capsule:
-      "Contact routes a qualified enquiry to James Brady through the existing lead gateway, and states plainly what makes a project a strong fit.",
+      "Contact routes a qualified enquiry to James Brady through the Utlyze lead gateway, and states plainly what makes a project a strong fit.",
     collection: "site",
   });
 
@@ -170,21 +167,6 @@ export function buildRoutes(): RouteRecord[] {
     collection: "now",
   });
 
-  // /links and /watch left the route table on 2026-09-27 and redirect
-  // permanently from next.config.ts: /links folded into /about#elsewhere, and
-  // /watch went to /learn because its recordings say a retired framing aloud.
-  // A redirected URL is not a page, so neither is in the sitemap, llms.txt,
-  // the manifest or the Ask pack any more.
-
-  // The three volumes. THE URLS ARE THE POINT: they have never moved and are
-  // not redirected (ruling G, link equity). Wave 4 reskinned them onto
-  // Direction B in place, so "archive" now describes the CONTENT — frozen,
-  // dated, no longer maintained — and no longer describes the design they
-  // happen to be wearing.
-  //
-  // The git path list carries the historical locations as well as the current
-  // one, so `lastModified` does not reset to the content floor on the commit
-  // that moved the file between route groups.
   const archive: { path: string; files: string[]; title: string; capsule: string }[] = [
     {
       path: "/primer",

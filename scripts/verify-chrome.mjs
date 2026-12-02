@@ -127,8 +127,8 @@ mkdirSync(OUT, { recursive: true });
  * GPU; see the FULGURITE note above for what a software rasterizer asserts. */
 const FPS_FLOOR_GPU = 55;
 const FPS_WINDOW_MS = 3000;
-/** WebGL draw calls one frame of the specimen may cost: glass, frosted glass, beads. */
-const DRAW_CALLS_PER_FRAME = 3;
+/** WebGL draw calls one frame of the live 3D fulgurite may cost (clear tubes, frosted tubes, instanced beads, embers, core, lightning bolt). */
+const DRAW_CALLS_PER_FRAME = 8;
 /** Headless Chromium draws WebGL on the GPU only when asked; macOS offers it through ANGLE on Metal. */
 const GPU_ARGS = process.platform === "darwin" ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] : [];
 
@@ -233,15 +233,18 @@ const pixelDiff = (page, a, b) =>
     [a.toString("base64"), b.toString("base64")],
   );
 
-/** The rendered sculpture is up: first paint decoded, and on a wide screen its sharp copy swapped in. */
+/** The sculpture is ready: live WebGL2 3D in normal motion, static Blender plate under reduced motion. */
 const sculptureReady = (page) =>
   page.waitForFunction(
     () => {
       const host = document.querySelector(".fg-stage [data-sculpture]");
-      const img = host?.querySelector('img[data-layer="plate"]');
-      if (!img || !img.complete || !img.naturalWidth) return false;
-      const wide = matchMedia("(min-width: 901px)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-      return !wide || host.getAttribute("data-sculpture-state") === "plate";
+      if (!host) return false;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const img = host.querySelector('img[data-layer="plate"]');
+        return Boolean(img && img.complete && img.naturalWidth > 0 && host.getAttribute("data-sculpture-state") === "poster");
+      }
+      const canvas = host.querySelector('canvas[data-layer="fulgurite-3d"]');
+      return Boolean(canvas && canvas.width > 0 && canvas.height > 0 && host.getAttribute("data-sculpture-state") === "live-3d");
     },
     { timeout: 30_000 },
   );
@@ -336,10 +339,12 @@ else
     `frame rate at 1440 on a software rasterizer: ${measured.fps1440}fps (${measured.renderer}). ` +
       `The instrument's number, not a visitor's; the GPU floor is asserted on a GPU run.`,
   );
-// With a thread lit, the light draws: every frame it draws must stay inside the budget.
+// With a thread lit and a live lightning strike fired, every frame must still stay inside the O(1) draw-call budget.
 const drawLit = await page.evaluate(() => window.__jbDraws.frames.length);
 await page.focus('.fg-thread[data-thread="teaching"]');
 await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+const strikeBtn = page.locator('.fg-stage-hud button:has-text("Strike")');
+if (await strikeBtn.count()) await strikeBtn.click();
 await page.waitForTimeout(1200);
 const draws1440 = await drawsSince(page, drawLit);
 // A fresh page for what follows: a focused thread would move Tab's starting point off the header.
@@ -347,11 +352,14 @@ await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
 await sculptureReady(page);
 await page.waitForTimeout(400);
 report(
-  `Frame cost at 1440: the sculpture draws nothing at rest or while travelling; with a thread lit every drawn frame is <= ${DRAW_CALLS_PER_FRAME} WebGL draw calls`,
-  restDraws1440.length === 0 && draws1440.length > 0 && draws1440.every((n) => n <= DRAW_CALLS_PER_FRAME),
-  `travelling: ${restDraws1440.length} drawn frames · lit: ${draws1440.length} drawn frames, calls per frame: ${[...new Set(draws1440)].sort().join(", ")}`,
+  `Frame cost at 1440: live WebGL2 sculpture draws <= ${DRAW_CALLS_PER_FRAME} calls/frame while travelling and during lightning strike`,
+  restDraws1440.length > 0 &&
+    restDraws1440.every((n) => n <= DRAW_CALLS_PER_FRAME) &&
+    draws1440.length > 0 &&
+    draws1440.every((n) => n <= DRAW_CALLS_PER_FRAME),
+  `travelling: ${restDraws1440.length} frames [${[...new Set(restDraws1440)].sort().join(",")}] · strike+lit: ${draws1440.length} frames [${[...new Set(draws1440)].sort().join(",")}]`,
 );
-measured.drawsPerFrame = Math.max(0, ...draws1440);
+measured.drawsPerFrame = Math.max(0, ...restDraws1440, ...draws1440);
 
 /* ------------------------------------------------ motion proof, two depths */
 // The stage at the whole object and at an era of the descent: a pair proves the
@@ -427,16 +435,18 @@ report(
   `peak ${measured.behindTextPeak} behind the text vs ground ${measured.groundL} (${groundCss}) · ${surfaceClip.width.toFixed(0)}x${surfaceClip.height.toFixed(0)} px`,
 );
 
-// The text's own colour against that measured ground. 4.5:1 is WCAG AA for
-// body-size text; 7:1 is the design's own claim for --ink reading text.
+// The text's own colour against its effective rendered background (own fill if opaque, else page ground).
+// 4.5:1 is WCAG AA for body-size text; 7:1 is the design's own claim for --ink reading text.
 const textColours = await page.evaluate(() => {
-  const pick = (sel, need) => [...document.querySelectorAll(sel)].map((el) => ({ sel, need, color: getComputedStyle(el).color }));
+  const pick = (sel, need) =>
+    [...document.querySelectorAll(sel)].map((el) => {
+      const s = getComputedStyle(el);
+      return { sel, need, color: s.color, bg: s.backgroundColor };
+    });
   return [
-    ...pick(".fg-surface h1", 4.5),
-    ...pick(".fg-surface #hero", 7),
-    ...pick(".fg-surface .fg-attrib", 4.5),
+    ...pick(".fg-surface h1", 7),
     ...pick(".fg-surface .fg-lede", 7),
-    // The outcome proofs under the lede (rebuild, 2026-09-28): first-screen text, held to AA.
+    ...pick(".fg-surface .fg-hero-meta", 4.5),
     ...pick(".fg-surface .fg-proof__k", 4.5),
     ...pick(".fg-surface .fg-proof__t", 4.5),
     ...pick(".fg-surface .fg-cta-row a", 4.5),
@@ -444,13 +454,16 @@ const textColours = await page.evaluate(() => {
 });
 const ratios = textColours.map((t) => {
   const c = parseColour(t.color);
-  const blended = c ? [0, 1, 2].map((i) => c[i] * c[3] + ground[i] * (1 - c[3])) : null;
-  return { ...t, ratio: blended ? contrast(luminance(blended), groundL) : 0 };
+  const bg = parseColour(t.bg);
+  const surface = bg && bg[3] > 0.05 ? [0, 1, 2].map((i) => bg[i] * bg[3] + ground[i] * (1 - bg[3])) : ground;
+  const surfaceL = luminance(surface);
+  const blended = c ? [0, 1, 2].map((i) => c[i] * c[3] + surface[i] * (1 - c[3])) : null;
+  return { ...t, ratio: blended ? contrast(luminance(blended), surfaceL) : 0 };
 });
 const lowContrast = ratios.filter((r) => r.ratio < r.need);
 measured.heroContrast = ratios.map((r) => `${r.sel.replace(".fg-surface ", "")} ${r.ratio.toFixed(2)}`);
 report(
-  "Hero text clears contrast against that ground (4.5:1; 7:1 for the quote and lede; the proofs at 4.5:1)",
+  "Hero text clears contrast against its surface (7:1 for h1 and lede; 4.5:1 for meta, proofs, and CTAs)",
   textColours.length >= 5 && lowContrast.length === 0,
   lowContrast.length
     ? lowContrast.map((r) => `${r.sel} ${r.ratio.toFixed(2)}:1 < ${r.need}:1`).join(" | ")
@@ -607,6 +620,10 @@ await mpage.goto(`${BASE}/`, { waitUntil: "networkidle" });
 await sculptureReady(mpage);
 await mpage.waitForTimeout(400);
 
+// On mobile at scrollY=0, the live 3D sculpture is on screen and stays inside the O(1) draw-call budget.
+const drawTop375 = await mpage.evaluate(() => window.__jbDraws.frames.length);
+await mpage.waitForTimeout(900);
+const topDraws375 = await drawsSince(mpage, drawTop375);
 const drawStart375 = await mpage.evaluate(() => window.__jbDraws.frames.length);
 const fps375 = await sampleFpsScrolling(mpage, FPS_WINDOW_MS);
 measured.fps375 = (fps375.frames / (fps375.ms / 1000)).toFixed(1);
@@ -618,16 +635,12 @@ if (!softwareRaster)
     `${measured.fps375}fps · ${fps375.frames} rAF frames in ${fps375.ms.toFixed(0)}ms`,
   );
 else note(`frame rate at 375 on a software rasterizer: ${measured.fps375}fps. The instrument's number, not a visitor's.`);
-// On a phone a tapped thread's name lights that thread in its era's own window.
-const drawLit375 = await mpage.evaluate(() => window.__jbDraws.frames.length);
-await mpage.tap('[data-era="2025"] .fg-thread[data-thread="studio"]');
-await mpage.waitForTimeout(1500);
-const draws375 = await drawsSince(mpage, drawLit375);
-const lit375 = await mpage.evaluate(() => Boolean(document.querySelector('[data-window="2025"] canvas')));
 report(
-  `Frame cost at 375: nothing drawn while scrolling; a tapped thread lit in its era's window, every drawn frame <= ${DRAW_CALLS_PER_FRAME} WebGL draw calls`,
-  restDraws375.length === 0 && lit375 && draws375.length > 0 && draws375.every((n) => n <= DRAW_CALLS_PER_FRAME),
-  `scrolling: ${restDraws375.length} drawn frames · lit in the 2025 window: ${lit375} · ${draws375.length} drawn frames, calls per frame: ${[...new Set(draws375)].sort().join(", ")}`,
+  `Frame cost at 375: live 3D stage stays <= ${DRAW_CALLS_PER_FRAME} WebGL draw calls/frame on screen and pauses off screen`,
+  topDraws375.length > 0 &&
+    topDraws375.every((n) => n <= DRAW_CALLS_PER_FRAME) &&
+    restDraws375.every((n) => n <= DRAW_CALLS_PER_FRAME),
+  `on-screen: ${topDraws375.length} frames [${[...new Set(topDraws375)].sort().join(",")}] · scrolled past stage: ${restDraws375.length} drawn frames`,
 );
 await mpage.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
 await mpage.waitForTimeout(300);

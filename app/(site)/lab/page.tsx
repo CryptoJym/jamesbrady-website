@@ -13,11 +13,10 @@ export const metadata: Metadata = pageMetadata({
   path: "/lab",
   title: "Lab",
   description:
-    "Interactive artifacts. Each one ships with a written explanation page, or it is not indexed.",
-  og: { image: "/og/lab.png", imageAlt: "James Brady — the lab" },
+    "Interactive 3D artifacts. Each one ships with a written explanation page, or it is excluded from search engines automatically.",
+  og: { image: "/og/lab.png", imageAlt: "James Brady — the interactive 3D lab" },
 });
 
-/** The artifact itself, for the entries that have one on this page. It carries its own heading. */
 const DEMOS: Record<string, ComponentType> = {
   "emotional-manifold": EmotionalManifoldDemo,
 };
@@ -27,11 +26,11 @@ export default function LabPage() {
     <main id="main" tabIndex={-1} className="fg-page fga-page">
       <JsonLd json={serializeGraph(labGraph(lab))} />
       <header className="fg-page__head">
-        <p className="fg-eyebrow">Lab</p>
-        <h1 className="fg-h1">Things you can poke at.</h1>
+        <p className="fg-eyebrow">Interactive 3D lab</p>
+        <h1 className="fg-h1">Systems you can test yourself.</h1>
         <p className="fg-p">
-          Every artifact here ships with a written explanation page. One that does not is excluded from search engines
-          by the loader, not by anyone remembering to set a flag.
+          Every interactive artifact here ships with a plain-English explanation page. Anything without one is excluded
+          from search engines by the loader automatically.
         </p>
       </header>
 
@@ -67,7 +66,7 @@ export default function LabPage() {
                 <Prose body={entry.body} />
                 {entry.explanationUrl ? (
                   <p className="fga-go">
-                    <Link href={entry.explanationUrl}>Read the explanation →</Link>
+                    <Link href={entry.explanationUrl}>Read the full explanation →</Link>
                   </p>
                 ) : (
                   <p className="fga-go">No explanation page — not indexed</p>

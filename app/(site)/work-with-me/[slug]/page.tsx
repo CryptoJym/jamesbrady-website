@@ -93,7 +93,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
 
       <header className="fg-page__head fgb-head">
         <p className="fg-eyebrow">
-          <Link href="/work-with-me">Work with him</Link> · {company}
+          <Link href="/work-with-me">Work with me</Link> · {company}
         </p>
         <h1 className="fg-h1">{entry.title}</h1>
         <p className="fg-p">

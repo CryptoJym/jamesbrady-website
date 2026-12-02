@@ -6,8 +6,9 @@ import { SITE } from "@/lib/seo/site";
 
 const NAV = [
   { href: "/work", label: "Work" },
-  { href: "/words", label: "In his words" },
+  { href: "/words", label: "Words" },
   { href: "/theories", label: "Theories" },
+  { href: "/lab", label: "Lab" },
   { href: "/now", label: "Now" },
 ];
 
@@ -24,7 +25,7 @@ export function FgHeader() {
           </Link>
         ))}
         <Link className="fg-nav__cta fg-nav__keep" href="/work-with-me">
-          Work with him
+          Work with me
         </Link>
       </nav>
       <PhoneMenu items={NAV} />
@@ -38,18 +39,20 @@ export function FgFooter() {
       <div>
         <h2>The work</h2>
         <ul>
-          <li><Link href="/work">What he has built</Link></li>
+          <li><Link href="/work">What I built</Link></li>
           <li><Link href="/theories">Theories</Link></li>
-          <li><Link href="/lab">Lab</Link></li>
+          <li><Link href="/lab">Interactive 3D lab</Link></li>
+          <li><Link href="/words">In my words</Link></li>
           <li><Link href="/learn">Archived teaching</Link></li>
           <li><Link href="/now">Now</Link></li>
         </ul>
       </div>
       <div>
-        <h2>Work with him</h2>
+        <h2>Work with me</h2>
         <ul>
-          <li><Link href="/work-with-me">Ways in</Link></li>
-          <li><Link href="/contact">Write to him</Link></li>
+          <li><Link href="/work-with-me">Ways to work together</Link></li>
+          <li><Link href="/about">About</Link></li>
+          <li><Link href="/contact">Write to me</Link></li>
           <li><span className="fg-rec">{SITE.email}</span></li>
         </ul>
       </div>
@@ -64,9 +67,9 @@ export function FgFooter() {
         </ul>
       </div>
       <p className="fg-colophon">
-        James commissioned this site from Claude (Anthropic&rsquo;s Opus 5.5), which studied him and made it; he
-        accepted it on 27 September 2026. Every number on it is computed from its source, with the method one tap away.{" "}
-        <Link href="/about#how-this-site-was-made">How it was made</Link>
+        Fulgurite foundation commissioned in September 2026 and upgraded in December 2026 with live WebGL2 3D systems built
+        alongside Gemini 4 Neon and GPT-6.2 Astra. Every number on this site is computed from its source, with the method one
+        tap away. <Link href="/about#how-this-site-was-made">How this site was made</Link>
       </p>
     </footer>
   );

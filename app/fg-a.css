@@ -71,8 +71,30 @@
   .fga-row { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ---- /work: the specimen tray ----------------------------------------------------------------------------------- */
-.fga-tray { margin-top: 64px; }
+/* ---- /work: flagship proofs, segmented explorer & specimen tray ------------------------------------------------- */
+.fga-flagships { margin-top: 48px; }
+.fga-flagships__grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.fga-flagship { background: var(--ground-2); padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
+.fga-flagship__k { margin: 0; font: 500 12px/1.35 var(--f-rec); color: var(--sand); }
+.fga-flagship__live { color: var(--heat); }
+.fga-flagship__n { margin: 0; font: 600 clamp(24px, 2.4vw, 32px)/1.1 var(--f-rec); font-variant-numeric: tabular-nums; color: var(--ink); }
+.fga-flagship__title { margin: 0; font: 600 19px/1.25 var(--f-narr); color: var(--ink); }
+.fga-flagship__body { margin: 0; font: 400 15px/1.55 var(--f-narr); color: var(--ink-2); }
+.fga-flagship__go { margin: auto 0 0; padding-top: 6px; font: 500 12.5px/1.3 var(--f-rec); color: var(--sand); }
+@media (max-width: 780px) {
+  .fga-flagships__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Segmented filter control for /work catalogue (non-button tablist) */
+.fga-filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.fga-segments { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule-hi); background: var(--ground-2); }
+.fga-segment { position: relative; min-height: 40px; padding: 0 14px; background: transparent; border: 0; border-right: 1px solid var(--rule); color: var(--ink-2); font: 500 13px/1 var(--f-rec); cursor: pointer; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.fga-segment:last-child { border-right: 0; }
+.fga-segment:hover { color: var(--ink); background: var(--ground-3); }
+.fga-segment[aria-selected="true"] { background: var(--ink); color: var(--ground); font-weight: 600; }
+.fga-filter-count { margin: 0; font: 400 12.5px/1.4 var(--f-rec); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.fga-tray { margin-top: 36px; }
 /* What he built, by kind: a label per piece of work, with what it did and its status (content/built). */
 .fga-outcomes { list-style: none; margin: 8px 0 6px; padding: 0; display: grid; gap: 5px; }
 .fga-outcomes li { position: relative; padding-left: 14px; font: 400 13.5px/1.45 var(--f-narr); color: var(--ink); }
@@ -178,32 +200,52 @@
   .fga-sec--limits { padding: 18px 16px 20px; }
 }
 
-/* ---- /lab ------------------------------------------------------------------------------------------------------- */
-.fga-lab { margin-top: 56px; }
-.fga-lens { --fga-lens-ink: var(--sand); border: 1px solid var(--rule); background: var(--ground-2); padding: clamp(16px, 2.4vw, 28px); margin-bottom: 36px; }
-.fga-lens__flag { font: 500 11px/1.4 var(--f-rec); letter-spacing: 0.12em; text-transform: uppercase; color: var(--sand); margin: 0; }
-.fga-lens__title { font: 600 clamp(24px, 2.8vw, 32px)/1.1 var(--f-narr); font-stretch: 88%; letter-spacing: -0.01em; margin: 10px 0 0; }
-.fga-lens__visual { position: relative; display: block; width: 100%; height: min(52vh, 420px); margin-top: 20px; background: var(--ground); border: 1px solid var(--rule); overflow: hidden; }
+/* ---- /lab: interactive 3D Strange-Attractor Manifold ------------------------------------------------------------ */
+.fga-lab { margin-top: 28px; }
+.fga-lens { --fga-lens-ink: var(--sand); border: 1px solid var(--rule); background: var(--ground-2); padding: clamp(14px, 2vw, 22px); margin-bottom: 36px; }
+.fga-lens__flag { font: 500 11.5px/1.4 var(--f-rec); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sand); margin: 0; }
+.fga-lens__title { font: 600 clamp(22px, 2.4vw, 28px)/1.12 var(--f-narr); font-stretch: 88%; letter-spacing: -0.015em; margin: 8px 0 0; }
+.fga-lens__presets { display: inline-flex; flex-wrap: wrap; margin-top: 14px; border: 1px solid var(--rule-hi); background: var(--ground); }
+.fga-lens__preset { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 13px; background: transparent; border: 0; border-right: 1px solid var(--rule); color: var(--ink-2); font: 500 12.5px/1 var(--f-rec); cursor: pointer; transition: background-color 160ms var(--ease), color 160ms var(--ease); }
+.fga-lens__preset input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.fga-lens__preset:last-child { border-right: 0; }
+.fga-lens__preset:hover { color: var(--ink); background: var(--ground-3); }
+.fga-lens__preset[data-active],
+.fga-lens__preset[aria-pressed="true"],
+.fga-lens__preset[aria-selected="true"] { background: var(--heat); color: var(--ground); font-weight: 600; }
+.fga-lens__preset:has(input:focus-visible) { outline: 2px solid var(--heat); outline-offset: -2px; }
+.fga-lens__visual { position: relative; display: block; width: 100%; height: min(46vh, 410px); margin-top: 14px; background: var(--ground); border: 1px solid var(--rule); overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; }
+.fga-lens__visual:active { cursor: grabbing; }
 .fga-lens__still, .fga-lens__c { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-/* The still is drawn as dots: each is a tiny segment, so it needs round caps to show at all. */
-.fga-lens__still { stroke: var(--fga-lens-ink); stroke-width: 2; stroke-linecap: round; fill: none; opacity: 0.3; }
+.fga-lens__still { stroke: var(--fga-lens-ink); stroke-width: 2; stroke-linecap: round; fill: none; opacity: 0.35; }
 .fga-lens__c { background: var(--ground); }
 .fga-lens:not(.fga-lens--ready) .fga-lens__c { display: none; }
 .fga-lens--ready .fga-lens__still { display: none; }
-.fga-lens__axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 28px; margin-top: 22px; }
+.fga-lens__hud { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none; }
+.fga-lens__hud > * { pointer-events: auto; }
+.fga-lens__hud-btn { min-height: 32px; padding: 0 11px; background: color-mix(in srgb, var(--ground-2) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--rule-hi); color: var(--ink-2); font: 500 12px/1 var(--f-rec); cursor: pointer; transition: border-color 160ms var(--ease), color 160ms var(--ease); }
+.fga-lens__hud-btn:disabled { opacity: 0.45; cursor: default; }
+.fga-lens__hud-btn:hover:not(:disabled) { color: var(--ink); border-color: var(--sand); }
+.fga-lens__hud-btn[aria-pressed="true"] { color: var(--glass); border-color: color-mix(in srgb, var(--glass) 50%, var(--rule)); }
+.fga-lens__params { margin: 0 0 0 auto; padding: 6px 10px; background: color-mix(in srgb, var(--ground) 86%, transparent); border: 1px solid var(--rule); color: var(--ink-2); font: 400 11.5px/1.2 var(--f-rec); font-variant-numeric: tabular-nums; }
+.fga-lens__axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 28px; margin-top: 20px; }
 .fga-lens__axis { display: flex; flex-direction: column; gap: 8px; font: 500 13.5px/1.3 var(--f-narr); color: var(--ink-2); }
 .fga-lens__axis span { display: flex; justify-content: space-between; gap: 12px; }
 .fga-lens__axis b { font: 500 12.5px/1.3 var(--f-rec); font-variant-numeric: tabular-nums; color: var(--ink); }
-/* 28 px tall, so a finger can take the slider, not 16. */
-.fga-lens__axis input { width: 100%; height: 28px; margin: 0; accent-color: var(--sand); }
-.fga-lens__note { font: 400 12.5px/1.65 var(--f-rec); color: var(--ink-2); margin: 20px 0 0; max-width: 72ch; }
+.fga-lens__axis input { width: 100%; height: 28px; margin: 0; accent-color: var(--heat); }
+.fga-lens__note { font: 400 12.5px/1.65 var(--f-rec); color: var(--ink-2); margin: 18px 0 0; max-width: 72ch; }
 @media (max-width: 720px) {
   .fga-lens__axes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+  .fga-lens__params { display: none; }
+}
+@media (max-width: 560px) {
+  .fga-lens__presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .fga-lens__preset { padding: 0 4px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  /* The drawn still is the literal first frame, not an empty canvas waiting for script. */
   .fga-lens__c, .fga-lens--ready .fga-lens__c { display: none; }
   .fga-lens__still, .fga-lens--ready .fga-lens__still { display: block; }
+  .fga-lens__preset, .fga-lens__hud-btn, .fga-segment { transition: none; }
 }
 
 /* ---- Archived volumes (/primer, /manuscript, /workshop) --------------------------------------------------------- */
