@@ -1,5 +1,6 @@
 import type { WorkEntry } from "@/lib/content/types";
 
+import { entry as agentFleet } from "./agent-fleet";
 import { entry as ofone } from "./ofone";
 import { entry as plimsoll } from "./plimsoll";
 import { entry as visibilityPlatform } from "./visibility-platform";
@@ -14,6 +15,7 @@ import { entry as ofOneFamily } from "./of-one-family";
  */
 export const work: WorkEntry[] = [
   ofone,
+  agentFleet,
   plimsoll,
   visibilityPlatform,
   eegMeditationAnalysis,

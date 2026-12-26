@@ -149,13 +149,13 @@ export default function WorkIndexPage() {
             <p className="fga-flagship__n">
               <Fig n={102} m={FLEET_NOTES} live /> agents
             </p>
-            <h3 className="fga-flagship__title">BORG, Plimsoll, and OfOne</h3>
+            <h3 className="fga-flagship__title">The Utlyze agent fleet</h3>
             <p className="fga-flagship__body">
-              Open-source tools extracted directly from running a multi-Mac agent fleet (peaking at 102 parallel agents
-              and 147 merged changes in one week): shared local memory, cost-per-merge metering, and decision methods.
+              The day we hit that peak, one pull request reached a production branch. See where the work went,
+              try the queue and <Link href="/work/plimsoll">check the cost of one merge</Link>.
             </p>
             <p className="fga-flagship__go">
-              <Link href="/work/plimsoll">Read the Plimsoll case study →</Link>
+              <Link href="/work/agent-fleet">See how the fleet works →</Link>
             </p>
           </li>
         </ul>

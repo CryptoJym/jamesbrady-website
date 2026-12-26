@@ -63,6 +63,7 @@ const STATIC_ROUTES = [
   "/work-with-me/background-screening",
   "/work",
   "/work/ofone",
+  "/work/agent-fleet",
   "/work/plimsoll",
   "/work/visibility-platform",
   "/work/eeg-meditation-analysis",

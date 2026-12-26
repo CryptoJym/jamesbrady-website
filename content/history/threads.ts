@@ -72,6 +72,7 @@ export const threads: Thread[] = [
     id: "fleet",
     name: "The fleet",
     status: "active",
+    work: "agent-fleet",
     note: "The agents, shared memory and tools that let one person and a small team run many agents at once.",
     repos: [
       "h3ro-dev/borg", "h3ro-dev/agent-landing-fleet", "h3ro-dev/loop-distillery", "CryptoJym/omnara-capability-audit",

@@ -167,6 +167,10 @@ export function CaseLabel({ s }: { s: Specimen }) {
         s.entry ? s.entry.categories.map((c) => CATEGORY_LABEL[c].toLowerCase()).join(" · ") : null,
         repoRow(s),
         spanRow(s, false),
+        !s.repos.length ? factsRow(s) : null,
+        !s.repos.length && s.entry?.proof[0]?.url ? (
+          <a key="proof" href={s.entry.proof[0].url}>{s.entry.proof[0].label} →</a>
+        ) : null,
         s.licence ? `licence: ${s.licence}` : null,
         s.privateBranch ? `${s.privateBranch.label}: private, since ${s.privateBranch.start}` : null,
         countsRow(s),
