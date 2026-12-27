@@ -73,6 +73,14 @@
 
 /* ---- /work: flagship proofs, segmented explorer & specimen tray ------------------------------------------------- */
 .fga-flagships { margin-top: 48px; }
+.fga-tests { list-style: none; padding: 0; margin: 20px 0 8px; border-bottom: 1px solid var(--rule); }
+.fga-tests li { padding: 17px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(225px, 1fr); gap: 10px 40px; align-items: center; }
+.fga-tests h3 { margin-top: 5px; }
+.fga-test__result { margin: 0; font: 600 20px/1.4 var(--f-rec); font-variant-numeric: tabular-nums; color: var(--heat); }
+.fga-page #recent { scroll-margin-top: 96px; }
+@media (max-width: 640px) {
+  .fga-tests li { grid-template-columns: minmax(0, 1fr); }
+}
 .fga-flagships__grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 .fga-flagship { background: var(--ground-2); padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 10px; }
 .fga-flagship__k { margin: 0; font: 500 12px/1.35 var(--f-rec); color: var(--sand); }

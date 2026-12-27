@@ -53,6 +53,41 @@ const water = builtById("water-filtration-texting");
 const [waterBack, waterBought] = water.outcomes!;
 const setups = builtById("utlyze-ai-setups-for-businesses");
 
+const recentTests = [
+  {
+    subject: "Workgrade",
+    href: "/work/workgrade",
+    question: "Would you close the hotel shift?",
+    number: "41 → 71",
+    unit: "shifts closed out of 123",
+    method: "Three fictional hotels. We added three missing changes to the handoff. Thirty-three attempts recovered and three regressed.",
+  },
+  {
+    subject: "File search",
+    href: "https://www.utlyze.com/notes/when-search-loses",
+    question: "When did the file index lose?",
+    number: "23 of 288",
+    unit: "searches won by a direct scan",
+    method: "We ran each of 24 terms four times on three Macs. The file sets matched on every pair. Timings exclude the initial build.",
+  },
+  {
+    subject: "Video production",
+    href: "https://www.utlyze.com/labs/measured#endings",
+    question: "Did we change a frame when we cut the music?",
+    number: "0 → 36",
+    unit: "quiet endings out of 36",
+    method: "Matched 3.8-second windows after narration at a threshold of −60 dBFS. All 36 compressed video streams matched their originals.",
+  },
+  {
+    subject: "Local AI",
+    href: "https://www.utlyze.com/labs/measured#format",
+    question: "Did the model need more training?",
+    number: "9 → 51",
+    unit: "valid formats out of 51",
+    method: "Same model, adapter, server and questions. We changed the sampling setting. The check measured response format only.",
+  },
+];
+
 const groups = KINDS.map(({ kind, label, note }) => {
   const items = byKind(kind).sort((a, b) => a.rank - b.rank);
   return {
@@ -86,6 +121,7 @@ export default function WorkIndexPage() {
           <Fig n={countStatus("shipped")} m={STATUS_COUNT} /> shipped, <Fig n={countStatus("retired")} m={STATUS_COUNT} /> retired,{" "}
           <Fig n={countStatus("unknown")} m={STATUS_COUNT} /> status unverified. {STATUS_METHOD}
         </p>
+        <p className="fga-flagship__go"><a href="#recent">See what we tested at Utlyze →</a></p>
       </header>
 
       <section className="fga-flagships" aria-labelledby="flagships-heading">
@@ -161,6 +197,27 @@ export default function WorkIndexPage() {
         </ul>
       </section>
 
+      <section className="fga-flagships" aria-labelledby="recent">
+        <h2 className="fg-h2" id="recent">What we tested at Utlyze.</h2>
+        <ul className="fga-tests">
+          {recentTests.map((test) => (
+            <li key={test.href}>
+              <div>
+                <p className="fga-flagship__k">{test.subject}</p>
+                <h3 className="fga-flagship__title"><Link href={test.href}>{test.question}</Link></h3>
+              </div>
+              <div>
+                <p className="fga-test__result"><Fig n={test.number} m={test.method} /></p>
+                <p className="fga-flagship__body">{test.unit}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="fga-flagship__go">
+          <a href="https://www.utlyze.com/labs/measured">Explore all the measurements and sources →</a>
+        </p>
+      </section>
+
       <WorkExplorer groups={groups} totalCount={built.length} />
 
       <section className="fga-record" aria-labelledby="record">
@@ -168,8 +225,8 @@ export default function WorkIndexPage() {
           The public record, thread by thread.
         </h2>
         <p className="fg-p fg-muted fga-rest__lede">
-          The same work as my public GitHub record shows it: one catalogue label for each repository with a story of its
-          own, grouped by the thread it grew on, with every date, star count, and merge read directly from the snapshot.
+          The projects are grouped by how they grew. The GitHub snapshot supplies each repository’s dates, star count
+          and merges. Workgrade links directly to the public study.
         </p>
         <p className="fg-attrib fga-method">
           <TrayMethod />
