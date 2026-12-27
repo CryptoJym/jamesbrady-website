@@ -55,6 +55,22 @@ const setups = builtById("utlyze-ai-setups-for-businesses");
 
 const recentTests = [
   {
+    subject: "Of One and related sites",
+    href: "/work/of-one-family",
+    question: "Why did our third site wait 69 minutes?",
+    number: "63.8 → 26.0",
+    unit: "median minutes to record the results",
+    method: "Same nine groups of sites, before and after we let them publish in parallel. Twenty of 21 posts went through on first save before the change, then 21 of 21.",
+  },
+  {
+    subject: "Utlyze Lab Notes",
+    href: "https://www.utlyze.com/labs/publishing#videos",
+    question: "Which version of the episode did people find?",
+    number: "15 of 16",
+    unit: "edits with more views than the full episode",
+    method: "One episode had 24 YouTube views. Its ten clips and six chapter edits had a median of 181 each. December 26 snapshot. Repeat viewers can count more than once.",
+  },
+  {
     subject: "Workgrade",
     href: "/work/workgrade",
     question: "Would you close the hotel shift?",
@@ -220,7 +236,10 @@ export default function WorkIndexPage() {
           ))}
         </ul>
         <p className="fga-flagship__go">
-          <a href="https://www.utlyze.com/labs/measured">Explore all the measurements and sources →</a>
+          <a href="https://www.utlyze.com/labs/publishing">Open the publishing records and all 17 videos →</a>
+        </p>
+        <p className="fga-flagship__go">
+          <a href="https://www.utlyze.com/labs/measured">Browse the collection of 22 comparisons →</a>
         </p>
       </section>
 
