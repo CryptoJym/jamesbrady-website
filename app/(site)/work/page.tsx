@@ -171,8 +171,14 @@ export default function WorkIndexPage() {
             <p className="fga-flagship__n">Since 2024</p>
             <h3 className="fga-flagship__title">Teaching AI &amp; software-engineering advisory board</h3>
             <p className="fga-flagship__body">
-              Teaching practical AI workflows in the classroom, advising the software-engineering program, and publishing
-              local-AI guides so builders understand how to verify machine work before shipping.
+              I teach builders to check the work an AI hands back. Try five decisions about what an agent should
+              remember, then look for the mistake both filters made.
+            </p>
+            <p className="fga-flagship__go">
+              <a href="https://huggingface.co/spaces/Cryptojim/which-note">Choose five notes →</a>
+            </p>
+            <p className="fga-flagship__go">
+              <a href="https://www.utlyze.com/labs/workshop#teach">Run the two exercises with your group →</a>
             </p>
             <p className="fga-flagship__go">
               <Link href="/learn">Browse archived teaching volumes →</Link>
