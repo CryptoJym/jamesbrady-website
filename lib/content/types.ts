@@ -165,6 +165,8 @@ export type WorkEntry = BaseEntry & {
   stack: string[];
   timeframe: { start: string; end?: string };
   deltas: Delta[];
+  /** For an external study with its own public record outside the history snapshot. */
+  publicStudy?: { url: string; checkedAt: string };
   repo?: RepoRef;
   anonymized: boolean;
   clearance?: { clientName: string; grantedAt: string; scope: string };

@@ -22,6 +22,13 @@ export const entry: WorkEntry = {
   ],
   deltas: [
     {
+      metric: "Correct decisions on the same recorded alarms",
+      before: "14 of 30",
+      after: "28 of 30",
+      method: "Fixed tests scored the first replay after we changed how the fleet picks up work. Worker sessions fell from 33 to 13.",
+      timeframe: "October 21 and 22, 2026",
+    },
+    {
       metric: "Pull requests merged on two days of the same August trial",
       before: "1 on Sunday",
       after: "78 on Tuesday",
@@ -30,6 +37,18 @@ export const entry: WorkEntry = {
     },
   ],
   proof: [
+    {
+      label: "Replay the alarm comparison",
+      url: "https://www.utlyze.com/labs/measured",
+      method: "The same 30 alarms, scored before and after the rebuild, and the tokens used per correct decision.",
+      capturedAt: "2026-12-26",
+    },
+    {
+      label: "Where the file index lost",
+      url: "https://www.utlyze.com/notes/when-search-loses",
+      method: "A direct scan beat the index in 23 of 288 comparisons across three public projects. The study includes all the timings.",
+      capturedAt: "2026-12-26",
+    },
     {
       label: "Try the six-message queue",
       url: "https://www.utlyze.com/notes/agent-queue#queue-replay",
@@ -108,6 +127,20 @@ Over the [five days in the report](https://www.utlyze.com/notes/ox-alpha-week) w
 [Plimsoll](/work/plimsoll) connects the cost of a coding session to a change in the code. It reported [$48.46 for one session](https://www.utlyze.com/labs/one-change) that helped build an alarm for missing cost records. I can show you the change that merged. I can't tell you what we paid for the review.
 
 [User Lab](https://www.utlyze.com/notes/user-lab-browser-tests) tries the things people do in a browser. We lost a reply after a booking went through, refreshed the tab and tried again. We got two bookings. All 480 earlier checks had passed.
+
+## Give it the same job twice
+
+Sunday and Tuesday were different days with different work. In October we tried a cleaner comparison.
+
+We took 30 alarms that had already come in and gave them to the old system. It got 14 right in 33 worker sessions. We gave each job one owner, saved a place to pick it up again and put ordinary code in charge of the routine calls.
+
+[Same 30 alarms](https://www.utlyze.com/labs/measured). The rebuilt system got 28 right in 13 sessions. We counted the model tokens from every attempt, including the failures. It took 236,845 tokens per right answer before the change and 45,393 after.
+
+We got the last two right once we knew what we'd missed. I'd use the 28 in a conversation about whether the rebuild helped.
+
+We ran into the same measurement problem with the [file search we built for our agents](https://www.utlyze.com/notes/when-search-loses). Picking one good example would have let me leave out all 23 searches where a direct scan won.
+
+For a job that involves handing work to the next shift, [we built a hotel in Workgrade](/work/workgrade).
 
 ## What would another Mac do right now?
 

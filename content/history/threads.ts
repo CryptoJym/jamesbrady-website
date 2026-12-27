@@ -126,6 +126,7 @@ export const threads: Thread[] = [
   },
   {
     id: "methods",
+    work: "workgrade",
     name: "Methods",
     status: "active",
     note: "Playbooks and rules for getting reliable work out of AI, including one design that isn't his, credited.",

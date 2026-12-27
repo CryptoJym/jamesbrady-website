@@ -138,7 +138,7 @@ function specimenForEntry(entry: WorkEntry): Specimen {
     licence: entry.repo?.license,
     span: spanOf(repos),
     privateBranch: branch && !branch.end ? { label: branch.label, start: branch.start } : undefined,
-    condition: conditionOf(thread, repos, branch && !branch.end ? branch.start : undefined),
+    condition: entry.publicStudy && !repos.length ? thread.status === "active" ? "active" : "dormant" : conditionOf(thread, repos, branch && !branch.end ? branch.start : undefined),
   };
 }
 

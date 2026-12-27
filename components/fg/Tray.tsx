@@ -79,6 +79,7 @@ function repoRow(s: Specimen): ReactNode {
       </>
     );
   }
+  if (s.entry?.publicStudy) return <a href={s.entry.publicStudy.url}>Open the public study →</a>;
   return "private repository";
 }
 
