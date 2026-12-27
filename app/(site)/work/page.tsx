@@ -256,7 +256,9 @@ export default function WorkIndexPage() {
         <h2 className="fg-h2" id="talks">Talks you can try.</h2>
         <p className="fg-p fg-muted fga-rest__lede">
           Pick a question for your group. I like to let people make a call before I show them what happened.
-          You can try each exercise here or use the <a href="/James-Brady-Talks.pdf">one-page guide for hosts</a>.
+          <a href="/ask-the-room.html">Put four questions on screen</a>, including a listening test, or{" "}
+          <a href="https://github.com/h3ro-dev/utlyze-labs-notes/releases/download/2026.12.26-measured/Utlyze-Labs-Ask-the-Room.zip">download the offline kit</a>.
+          {" "}Here’s the <a href="/James-Brady-Talks.pdf">one-page guide for hosts</a>.
         </p>
         <ul className="fga-tests">
           <li>
