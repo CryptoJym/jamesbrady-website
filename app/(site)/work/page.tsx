@@ -79,6 +79,14 @@ const recentTests = [
     method: "Three fictional hotels. We added three missing changes to the handoff. Thirty-three attempts recovered and three regressed.",
   },
   {
+    subject: "New Reward",
+    href: "/work/visibility-platform#report-size",
+    question: "What came with one score?",
+    number: "4,801,102 → 836",
+    unit: "bytes in the first reply",
+    method: "One synthetic draft on a test server. The first reply omitted the screen capture and source contents. Reading both sources took 4,000,957 bytes across three replies. No load times measured.",
+  },
+  {
     subject: "File search",
     href: "https://www.utlyze.com/notes/when-search-loses",
     question: "When did the file index lose?",

@@ -11,7 +11,7 @@ export const entry: WorkEntry = {
   summary:
     "A multi-tenant platform that measures how findable a business is in search and in AI answers, and prints the evidence under every score.",
   datePublished: "2026-08-11",
-  dateModified: "2026-09-27",
+  dateModified: "2026-12-26",
   entities: ["person:james", "org:new-reward"],
   stack: [
     "Next.js",
@@ -119,9 +119,15 @@ Missing evidence is recorded as missing. It is never scored as a zero. That sing
 
 The report leads with the comparison and the business conclusion. The score sits under a plain checklist and a visible formula. The technical evidence goes in an appendix, so an owner can act without reading it and a technician can check it without arguing.
 
+## What traveled with a score
+
+We used to send both sources and a screen capture with a draft score. On one synthetic report that meant 4,801,102 bytes before the reader opened a source. We sent the score and the list first. That took 836 bytes. Reading both sources brought the total back to 4,000,957 bytes across three replies. The capture stayed behind.
+
+[Try all six reports.](#report-size) Open both sources and switch on compression. In two of the six cases it would have been cheaper in bytes to send the whole thing at once. We measured response bodies on a test server. We have no customer speed measurement from this test.
+
 ## What is not shown here
 
-The platform repository is private, so the proof on this page is the agency front and the published method site.
+The platform repository is private, so the public evidence includes the agency site, the published method and the synthetic response counts.
 
 [JAMES: supply one outcome number with its method, for one anonymized client. Example shape: "an HVAC client, over 90 days, moved from N of 76 measures passing to M." Nothing goes on this page until you give the figure and the window.]
 

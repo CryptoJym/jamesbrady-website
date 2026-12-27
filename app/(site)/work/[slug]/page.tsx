@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { JsonLd, ProofList, Prose, RecordSection } from "@/components/fg/Reading";
+import { ReportSize } from "@/components/fg/ReportSize";
 import { CaseLabel, TrayLabel } from "@/components/fg/Tray";
 import { work, workBySlug } from "@/lib/content";
 import { serializeGraph, workGraph } from "@/lib/schema";
@@ -63,6 +64,7 @@ export default async function WorkEntryPage({ params }: { params: Promise<{ slug
         <div className="fga-doc__body">
           {/* An entry with publicNotes renders its [JAMES: …] gaps as those notes, in the third person. */}
           <Prose body={entry.body} notes={entry.publicNotes} />
+          {slug === "visibility-platform" && <ReportSize />}
         </div>
 
         <aside className="fga-doc__record" aria-label="The record">
