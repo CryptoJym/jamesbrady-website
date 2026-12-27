@@ -138,6 +138,7 @@ export default function WorkIndexPage() {
           <Fig n={countStatus("unknown")} m={STATUS_COUNT} /> status unverified. {STATUS_METHOD}
         </p>
         <p className="fga-flagship__go"><a href="#recent">See what we tested at Utlyze →</a></p>
+        <p className="fga-flagship__go"><a href="#talks">Choose a talk for your group →</a></p>
       </header>
 
       <section className="fga-flagships" aria-labelledby="flagships-heading">
@@ -240,6 +241,59 @@ export default function WorkIndexPage() {
         </p>
         <p className="fga-flagship__go">
           <a href="https://www.utlyze.com/labs/measured">Browse the collection of 22 comparisons →</a>
+        </p>
+      </section>
+
+      <section className="fga-flagships" aria-labelledby="talks">
+        <h2 className="fg-h2" id="talks">Talks you can try.</h2>
+        <p className="fg-p fg-muted fga-rest__lede">
+          Pick a question for your group. I like to let people make a call before I show them what happened.
+          You can try each exercise here or use the <a href="/James-Brady-Talks.pdf">one-page guide for hosts</a>.
+        </p>
+        <ul className="fga-tests">
+          <li>
+            <div>
+              <p className="fga-flagship__k">For builders</p>
+              <h3 className="fga-flagship__title">
+                <a href="https://huggingface.co/spaces/Cryptojim/which-note">Which note did the agent lose?</a>
+              </h3>
+            </div>
+            <p className="fga-flagship__body">
+              Decide which notes to pass on. Find the cases where a better filter threw away a useful note.{" "}
+              <a href="https://www.utlyze.com/labs/workshop#teach">Print the exercise.</a>
+            </p>
+          </li>
+          <li>
+            <div>
+              <p className="fga-flagship__k">For operators</p>
+              <h3 className="fga-flagship__title">
+                <a href="https://www.utlyze.com/labs/publishing#sites">Which publishing run would you keep?</a>
+              </h3>
+            </div>
+            <p className="fga-flagship__body">
+              Pick the fastest day. Then count how many posts actually went through. Try matching the same sites
+              before and after the change.
+            </p>
+          </li>
+          <li>
+            <div>
+              <p className="fga-flagship__k">For business owners</p>
+              <h3 className="fga-flagship__title">
+                <Link href="/work/workgrade">Would you close the hotel shift?</Link>
+              </h3>
+            </div>
+            <p className="fga-flagship__body">
+              The drawer balances. A guest changed rooms. Look at the next message in this fictional hotel
+              and decide what you’d want the morning clerk to write down.
+            </p>
+          </li>
+        </ul>
+        <p className="fga-flagship__body">
+          Watch us <a href="https://www.youtube.com/watch?v=wGzOu9PJ8bE">monitor agents in a city</a> or{" "}
+          <a href="https://www.youtube.com/watch?v=0psWWiSrqWQ">walk through a video build</a> on Utlyze’s channel.
+        </p>
+        <p className="fga-flagship__go">
+          <Link href="/contact">Tell me who’s in the room and what they’re working on →</Link>
         </p>
       </section>
 
