@@ -5,6 +5,7 @@ import { validateAskLead, validateContactForm } from "@/lib/contact";
 export type ContactFormState = {
   status: "idle" | "success" | "error";
   message: string;
+  delivered?: true;
   fieldErrors?: Record<string, string>;
 };
 
@@ -74,6 +75,7 @@ async function deliverLead(
 
     return {
       status: "success",
+      delivered: true,
       message:
         "Thanks. James has your note and will follow up from james@utlyze.com.",
     };

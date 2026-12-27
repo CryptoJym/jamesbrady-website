@@ -56,6 +56,7 @@ const IN_CI = process.env.CI === "true";
 /** The static route list. Asserted equal to the sitemap: a route in one and
  *  not the other is itself a failure. */
 const STATIC_ROUTES = [
+  ...JSON.parse(readFileSync(join(ROOT, "lib/fieldwork/pages.json"), "utf8")).map((r) => r.path),
   "/",
   "/work-with-me",
   "/work-with-me/get-found",

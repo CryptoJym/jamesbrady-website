@@ -44,6 +44,7 @@ export default async function WorkEntryPage({ params }: { params: Promise<{ slug
 
   return (
     <main id="main" tabIndex={-1} className="fg-page fga-page">
+      {entry.slug === "workgrade" && <script defer src="/fieldwork-counts.js" />}
       <JsonLd json={serializeGraph(workGraph(entry))} />
 
       <div className="fga-doc">

@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>James Brady Fieldwork</title>
+    <description>I’ve built a podcast studio, a report that loads one piece at a time and a way to watch a group of computers work. Pick one of 21 projects and exercises. Try the question before you read my answer.</description>
+    <link>https://www.jamesbrady.org/fieldwork</link>
+    <language>en-US</language>
+    <atom:link href="https://www.jamesbrady.org/field-art/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Did the business get easier to find, or did we change the test?</title>
+      <link>https://www.jamesbrady.org/fieldwork/what-changed-in-the-score?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=visibility</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/what-changed-in-the-score</guid>
+      <description>Say the number on your report jumped this month. Which part of the business can you point to that a customer could find today and couldn’t find before? How would you handle a check you can’t repeat?</description>
+      <category>Products</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How much do you have to send someone to show one score?</title>
+      <link>https://www.jamesbrady.org/fieldwork/the-source-behind-a-score?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=portal</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/the-source-behind-a-score</guid>
+      <description>We built a client portal, a CRM, scoring and reporting at New Reward. A client should be able to go from a score to what we saw, where we saw it and when. When does the first number become misleading?</description>
+      <category>Products</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Would a buyer ask it that way?</title>
+      <link>https://www.jamesbrady.org/fieldwork/seven-buyers-questions?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=scan</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/seven-buyers-questions</guid>
+      <description>Before I look at where a company shows up, I want to write down what a customer might actually type. “Who can fix this today?” and “What should it cost?” can lead to very different shortlists. Which question would you run twice before making an edit?</description>
+      <category>Products</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Which report would you open first?</title>
+      <link>https://www.jamesbrady.org/fieldwork/three-kinds-of-report?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=reports</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/three-kinds-of-report</guid>
+      <description>“Where do I start?” and “Why does that other business show up ahead of us?” are different questions. Handing somebody a thicker report doesn’t make the next decision easier. What would you cut from a first meeting?</description>
+      <category>Products</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>When is a website a working product?</title>
+      <link>https://www.jamesbrady.org/fieldwork/the-twenty-sites?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=network</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/the-twenty-sites</guid>
+      <description>What could one person do in a profession with help from AI? We used the same starting template to put that question in front of people in different lines of work. How would you sort the list today?</description>
+      <category>Products</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Who checked the daily draft?</title>
+      <link>https://www.jamesbrady.org/fieldwork/who-checked-the-draft?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=journal</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/who-checked-the-draft</guid>
+      <description>On the Of One sites we gave a second model the job of checking a draft. Letting a writer fix a rejected draft was one change we made along the way. Where would you look for the checker’s misses?</description>
+      <category>Products</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>You found a job for AI. Who can check the result?</title>
+      <link>https://www.jamesbrady.org/fieldwork/ready-for-what?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=readiness</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/ready-for-what</guid>
+      <description>Ask an owner to name a job they’d love to hand off. Now ask what record they’d use to tell if the job came out right. I’d want both answers before starting a pilot. How could you try it without sharing company records?</description>
+      <category>Products</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>What happens when the tuning fork disappears?</title>
+      <link>https://www.jamesbrady.org/fieldwork/without-the-tuning-fork?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=seopr</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/without-the-tuning-fork</guid>
+      <description>We put a three-dimensional tuning fork on SEOPR1 that turns as you scroll. I wanted to know what was left for somebody whose browser couldn’t draw it. What else would you check before calling the fallback finished?</description>
+      <category>Products</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Where did the work stop?</title>
+      <link>https://www.jamesbrady.org/fieldwork/the-first-question?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=advisor</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/the-first-question</guid>
+      <description>If you tell me you need AI, I’m likely to ask about the last customer who had to call twice. What was supposed to happen between those calls? What would a useful first answer sound like?</description>
+      <category>Products</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Give the class one decision to make</title>
+      <link>https://www.jamesbrady.org/fieldwork/start-with-one-job?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=guest</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/start-with-one-job</guid>
+      <description>I’ve taught a guest class at a Utah university and run free no-code classes. If I had the room today, I’d start with a job everyone could finish before I opened a slide. How would you finish the class?</description>
+      <category>Teaching and interviews</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Could you get a second answer after a restart?</title>
+      <link>https://www.jamesbrady.org/fieldwork/the-restart-test?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=guide198</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/the-restart-test</guid>
+      <description>I prepared a guide to building local AI for a public university. The portfolio puts the PDF at 198 pages. I’d test the opening instructions with a much shorter piece of paper. What should the second person record?</description>
+      <category>Teaching and interviews</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>What I’d keep from eleven interviews</title>
+      <link>https://www.jamesbrady.org/fieldwork/before-the-microphone?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=podcast</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/before-the-microphone</guid>
+      <description>Before we get to the first interview question, I want the guest to know what I plan to do with the recording. I asked for permission and offered guests a chance to review the conversation before release. What would you put on the producer’s sheet?</description>
+      <category>Teaching and interviews</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>A studio from both sides of the microphone</title>
+      <link>https://www.jamesbrady.org/fieldwork/on-both-sides-of-the-mic?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=studio</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/on-both-sides-of-the-mic</guid>
+      <description>I designed a podcast studio and built it by hand with our team at New Reward. In 2026 I spoke on the company’s podcast and hosted an interview. What are you listening for when the chairs swap?</description>
+      <category>Teaching and interviews</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Can you correct a voice interviewer?</title>
+      <link>https://www.jamesbrady.org/fieldwork/correct-the-interviewer?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=intern</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/correct-the-interviewer</guid>
+      <description>For an internship program we used a voice agent for the first conversation. The part I’d test first is the moment somebody needs to interrupt it. What would count as getting it right?</description>
+      <category>Teaching and interviews</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Can a viewer do the first step alone?</title>
+      <link>https://www.jamesbrady.org/fieldwork/from-a-brief-to-a-task?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=taskmaster</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/from-a-brief-to-a-task</guid>
+      <description>I made a tutorial on using Taskmaster to turn a requirements document into work for a multiplayer game. The tool is somebody else’s. The walkthrough is mine. Which first task would make the result easy to check?</description>
+      <category>Watch and try</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Which of the three books should you open?</title>
+      <link>https://www.jamesbrady.org/fieldwork/choose-a-first-book?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=volumes</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/choose-a-first-book</guid>
+      <description>I wrote the Primer for someone trying to make sense of the ideas, the Manuscript for someone choosing tools and the Workshop for someone ready to build. Where would you start with that form?</description>
+      <category>Watch and try</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>What could we safely skip?</title>
+      <link>https://www.jamesbrady.org/fieldwork/two-score-sheets?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=workshop</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/two-score-sheets</guid>
+      <description>In one exercise a first visit went from ten database statements to two. In the other, a memory filter got 23 more decisions right and four newly wrong. Ask the room what work they’d be comfortable skipping. How would you know if the explanation helped?</description>
+      <category>Watch and try</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Watch the last second of the export</title>
+      <link>https://www.jamesbrady.org/fieldwork/watch-the-last-second?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=walkthrough</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/watch-the-last-second</guid>
+      <description>I recorded a 25-minute walkthrough of how we put a video together. There are fourteen places to jump in. If you already have a draft, I’d start near the end. What counts as a clean finish?</description>
+      <category>Watch and try</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>One machine stops. What stops with it?</title>
+      <link>https://www.jamesbrady.org/fieldwork/one-block-goes-dark?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=city</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/one-block-goes-dark</guid>
+      <description>We turned the computers and their work into a city. A machine can go dark in a picture without telling you whether anyone is waiting on a job. What would you check outside the city view?</description>
+      <category>Watch and try</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Can the next person find the last promise?</title>
+      <link>https://www.jamesbrady.org/fieldwork/the-last-promise?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=crm-talk</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/the-last-promise</guid>
+      <description>I talked about putting customer notes and a CRM to work together. Here’s a way to test the idea with a made-up customer and no software. What was promised to Lee?</description>
+      <category>Practice handoffs</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Can someone else finish the job with two files?</title>
+      <link>https://www.jamesbrady.org/fieldwork/two-files?utm_source=rss&amp;utm_campaign=fieldwork&amp;utm_content=task-talk</link>
+      <guid isPermaLink="true">https://www.jamesbrady.org/fieldwork/two-files</guid>
+      <description>I tried keeping current work in one Markdown file and the longer plan in another. Here’s a small test of how well that carries a job from one person to the next. What’s the first missing fact?</description>
+      <category>Practice handoffs</category>
+      <pubDate>Sun, 27 Dec 2026 08:40:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

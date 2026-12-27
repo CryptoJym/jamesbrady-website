@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 
 import { submitContact, type ContactFormState } from "@/app/(site)/contact/actions";
 import {
@@ -41,6 +41,9 @@ export function LeadForm({
   preselectedHelpType?: HelpType;
 } = {}) {
   const [state, formAction, pending] = useActionState(submitContact, initialState);
+  useEffect(() => {
+    if (state.delivered) document.dispatchEvent(new Event("fieldwork:form"));
+  }, [state.delivered]);
   const err = state.fieldErrors ?? {};
   const described = (field: string) => (err[field] ? { "aria-invalid": true, "aria-describedby": `${field}-err` } : {});
 

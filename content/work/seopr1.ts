@@ -18,11 +18,11 @@ export const entry: WorkEntry = {
   kicker: "Marketing site that has to prove itself",
   categories: ["products"],
   answerCapsule:
-    "seopr1.com is a five-page marketing site for AI-search visibility, built so the site itself survives the scrutiny the service invites. Pages ship as static HTML with one framework dependency; a WebGL tuning fork tied to scroll carries the hero, and every effect has an explicit fallback. If WebGL is missing, the whole DOM experience remains and only the 3D drops. Nothing important lives inside the animation.",
+    "seopr1.com is a four-page marketing site for AI-search visibility, built so the site itself survives the scrutiny the service invites. Pages ship as static HTML with one framework dependency; a WebGL tuning fork tied to scroll carries the hero, and every effect has an explicit fallback. If WebGL is missing, the whole DOM experience remains and only the 3D drops. Nothing important lives inside the animation.",
   summary:
-    "A five-page site selling AI-search visibility, built speed-first: static pages, one dependency, and an explicit fallback for every effect.",
+    "A four-page site selling AI-search visibility, built speed-first: static pages, one dependency, and an explicit fallback for every effect.",
   datePublished: "2026-08-11",
-  dateModified: "2026-09-27",
+  dateModified: "2026-12-27",
   entities: ["person:james", "org:new-reward"],
   stack: [
     "Astro 6",
@@ -55,6 +55,18 @@ export const entry: WorkEntry = {
   deltas: [],
   proof: [
     {
+      label: "Public pages",
+      url: "https://seopr1.com/sitemap.xml",
+      method: "Counted four page addresses in the live sitemap. Each returned HTTP 200.",
+      capturedAt: "2026-12-27",
+    },
+    {
+      label: "Check with WebGL turned off",
+      url: "https://github.com/CryptoJym/seopr1-site/blob/19c32cd89d446eeef3940431a557a98b3b4576eb/src/pages/index.astro#L753-L757",
+      method: "Disabled WebGL and WebGL 2 in Chrome at 375 and 1,366 pixels wide. The headline and links to the contact section stayed visible at both widths.",
+      capturedAt: "2026-12-27",
+    },
+    {
       label: "Live site — seopr1.com",
       url: "https://seopr1.com",
       method: "HTTP GET, returned 200.",
@@ -64,7 +76,7 @@ export const entry: WorkEntry = {
       label: "Repository — CryptoJym/seopr1-site",
       url: "https://github.com/CryptoJym/seopr1-site",
       method:
-        "GitHub API read, public repo. One production dependency (astro ^6.2.2). Five pages. robots.txt, sitemap.xml and an OG image ship with the site.",
+        "GitHub API read, public repo. One production dependency (astro ^6.2.2). Four page files. robots.txt, sitemap.xml and an OG image ship with the site.",
       capturedAt: "2026-08-11",
     },
   ],
@@ -82,7 +94,7 @@ A site that sells AI-search visibility has a credibility trap built into it. If 
 
 ## What I built
 
-A five-page site built for speed first and motion second. The hero carries a 3D tuning fork rendered in WebGL, tied to scroll. Ripple and wave layers sit behind the copy. The whole thing ships as static pages with one framework dependency, so the visual ambition does not cost load time.
+A four-page site built for speed first and motion second. The hero carries a 3D tuning fork rendered in WebGL, tied to scroll. Ripple and wave layers sit behind the copy. The whole thing ships as static pages with one framework dependency, so the visual ambition does not cost load time.
 
 ## How it works in plain words
 

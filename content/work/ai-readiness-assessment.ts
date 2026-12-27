@@ -7,11 +7,11 @@ export const entry: WorkEntry = {
   kicker: "A shared frame, in one sitting",
   categories: ["products", "open-source"],
   answerCapsule:
-    "The AI-readiness assessment scores an organization across seven competency domains using 28 questions, and returns four views of the same result rather than a single number. Questions filter by role, so an executive, a manager, an IT lead and an HR lead each answer what they can actually judge. Four views matter because one number hides which two domains are dragging the average down. Results export as a formatted PDF or as raw JSON.",
+    "The AI-readiness assessment scores an organization across seven competency domains using a bank of 29 questions and returns four views of the result. Questions filter by role, so an executive, a manager, an IT lead and an HR lead each answer what they can actually judge. Four views matter because one number hides which two domains are dragging the average down. Results export as a formatted PDF or as raw JSON.",
   summary:
-    "An interactive assessment scoring seven AI-competency domains across 28 role-filtered questions, with four views of the same result.",
+    "An interactive assessment scoring seven AI-competency domains with a bank of 29 role-filtered questions, with four views of the same result.",
   datePublished: "2026-08-11",
-  dateModified: "2026-09-27",
+  dateModified: "2026-12-27",
   entities: ["person:james", "org:utlyze"],
   stack: [
     "Next.js 15 App Router",
@@ -25,7 +25,7 @@ export const entry: WorkEntry = {
   timeframe: { start: "2025-07", end: "2025-08" },
   anonymized: false,
   footFacts: [
-    // Measured off the shipped assessment: seven competency domains, 28
+    // Measured off the shipped assessment: seven competency domains, 29
     // questions. Held as numbers with their unit and method, not as prose.
     {
       count: 7,
@@ -34,10 +34,10 @@ export const entry: WorkEntry = {
         "Counted from the shipped assessment's domain list, ai-readiness-assessment, read 2026-08-11.",
     },
     {
-      count: 28,
-      unit: "questions",
+      count: 29,
+      unit: "questions in the bank",
       method:
-        "Counted from the shipped assessment's question bank, ai-readiness-assessment, read 2026-08-11.",
+        "The published question bank has IDs 1 through 29. Each role sees a subset. Checked 2026-12-27.",
     },
   ],
   repo: {
@@ -58,6 +58,12 @@ export const entry: WorkEntry = {
   ],
   deltas: [],
   proof: [
+    {
+      label: "Question bank and role assignments",
+      url: "https://github.com/CryptoJym/ai-readiness-assessment/blob/5b2d5b2097d72cd1c7cf6f626ae281e818d2caef/lib/assessment-data.ts#L73-L115",
+      method: "Counted 29 distinct IDs across seven domains. The introduction still lists 28 questions.",
+      capturedAt: "2026-12-27",
+    },
     {
       label: "Live assessment",
       url: "https://ai-readiness-assessment-eight.vercel.app",
@@ -86,7 +92,7 @@ Most organizations answer "are we ready for AI" with a feeling. The people who a
 
 ## What I built
 
-An interactive assessment that scores an organization across seven competency domains, using 28 questions, and returns charts and a downloadable report. It filters questions by role, so an executive, a manager, an IT lead, and an HR lead each answer what they can judge.
+An interactive assessment that scores an organization across seven competency domains, using selected questions from a bank of 29, and returns charts and a downloadable report. It filters questions by role, so an executive, a manager, an IT lead, and an HR lead each answer what they can judge.
 
 ## How it works in plain words
 
@@ -102,7 +108,7 @@ Results export as a formatted PDF for sharing, or as raw JSON if you want to tra
 
 The tool is live and working, and it has not been changed in about a year. Last commit 2025-08-15.
 
-[JAMES: the README calls the 28 questions "research-based". Name the sources, or the page will say "questions drawn from an internal rubric" instead. Do not publish "research-based" without citations.]
+[JAMES: the README calls the questions "research-based". Name the sources, or the page will say "questions drawn from an internal rubric" instead. Do not publish "research-based" without citations.]
 
 [JAMES: has this been run by any real organization? If yes, how many, and can any of them be described anonymously by industry? If no, the page says so plainly.]
 

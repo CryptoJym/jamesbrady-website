@@ -32,6 +32,7 @@ export function GET() {
       collection: r.collection,
     })),
     collections: [
+      { name: "fieldwork", count: routes.filter((r) => r.collection === "fieldwork" && r.path !== "/fieldwork").length },
       { name: "offers", count: offers.length },
       { name: "work", count: work.length },
       { name: "theories", count: discoverableTheories.length },
@@ -41,6 +42,7 @@ export function GET() {
     ],
     machineReadable: [
       absolute("/feed.xml"),
+      absolute("/field-art/feed.xml"),
       absolute("/sitemap.xml"),
       absolute("/llms.txt"),
       absolute("/api/catalog"),

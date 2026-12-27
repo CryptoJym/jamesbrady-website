@@ -15,6 +15,7 @@ import {
   work,
 } from "@/lib/content";
 import { BUILD, CONSULT } from "@/content/offers/build-card";
+import fieldwork from "@/lib/fieldwork/pages.json" with { type: "json" };
 import { gitLastModified } from "./git";
 
 export type RouteRecord = {
@@ -70,6 +71,16 @@ export function buildRoutes(): RouteRecord[] {
     capsule: WORK_CAPSULE,
     collection: "work",
   });
+  for (const question of fieldwork) {
+    rows.push({
+      path: question.path,
+      lastModified: question.published,
+      title: question.title,
+      capsule: question.description,
+      collection: "fieldwork",
+    });
+  }
+
   for (const entry of work) {
     rows.push({
       path: `/work/${entry.slug}`,

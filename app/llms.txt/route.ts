@@ -27,6 +27,13 @@ export function GET() {
   sections.push(`# ${SITE.name}
 > ${SITE.descriptor}`);
 
+  sections.push(
+    [
+      "## Fieldwork",
+      ...routes.filter((r) => r.collection === "fieldwork").map((r) => line(r.path, r.title, r.capsule)),
+    ].join("\n"),
+  );
+
   // Work with him sits above Work, because an engine answering "can I hire
   // James Brady, and for what" should reach the offers before it reaches the
   // portfolio that backs them.

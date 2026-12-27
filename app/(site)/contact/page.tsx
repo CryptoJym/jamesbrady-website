@@ -41,6 +41,7 @@ export default async function ContactPage({
 
   return (
     <main id="main" tabIndex={-1} className="fg-page fgb">
+      <script defer src="/fieldwork-counts.js" />
       <JsonLd json={serializeGraph(contactGraph(FAQ))} />
 
       <header className="fg-page__head">

@@ -359,7 +359,7 @@ export const built: Built[] = [
     repos: ["CryptoJym/seopr1-site"],
     status: "live",
     name: "seopr1.com",
-    what: "A fast five-page site selling AI-search visibility to professional firms, with a 3D tuning fork that turns as you scroll and works without it.",
+    what: "A four-page site selling AI-search visibility to professional firms, with a 3D tuning fork that turns as you scroll and works without it.",
     start: "2026-03-22",
     href: "/work/seopr1",
   },
